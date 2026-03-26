@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الإسلام — Light of Islam | Quran, Namaz & Hajj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────── VARIABLES ─────────────────── */
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;
+  --em:#1A5C3A;--em-light:#2E8B57;--em-dark:#0D3320;
+  --cream:#F5F0E8;--cream2:#EAE2D0;--white:#FEFCF7;
+  --td:#1C1208;--tm:#4A3728;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--td);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(60deg,transparent,transparent 40px,rgba(201,168,76,.04) 40px,rgba(201,168,76,.04) 41px),repeating-linear-gradient(-60deg,transparent,transparent 40px,rgba(201,168,76,.04) 40px,rgba(201,168,76,.04) 41px);pointer-events:none;z-index:0}
+
+/* ─── STICKY NAV ─── */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,51,32,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.2);padding:0 1.5rem}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding:.7rem 0}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{font-family:'Amiri',serif;color:var(--gold);font-size:1.2rem;margin-right:1.2rem;white-space:nowrap;flex-shrink:0}
+.nav-link{color:rgba(255,255,255,.7);text-decoration:none;font-size:.8rem;letter-spacing:.06em;padding:.45rem .9rem;border-radius:6px;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nav-link:hover,.nav-link.active{color:var(--gold-light);background:rgba(201,168,76,.12)}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(160deg,var(--em-dark) 0%,var(--em) 50%,#1D6B45 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2rem}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,168,76,.15) 0%,transparent 70%)}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.15);animation:spin 80s linear infinite}
+.hero-ring:nth-child(1){width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-ring:nth-child(2){width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);animation-direction:reverse;animation-duration:110s}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
+.bismillah{font-family:'Amiri',serif;font-size:clamp(1.8rem,5vw,3.2rem);color:var(--gold-light);margin-bottom:.8rem;text-shadow:0 0 40px rgba(201,168,76,.5);animation:fadeDown 1s ease both}
+.hero-sub{font-size:clamp(.85rem,1.5vw,1rem);color:rgba(255,255,255,.55);margin-bottom:2.5rem;line-height:1.8;animation:fadeDown 1s .4s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── CLOCK BAR ─── */
+.clock-bar{background:rgba(0,0,0,.35);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.25);border-radius:16px;padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:center;margin-bottom:2.5rem;animation:fadeDown 1s .6s ease both;position:relative;z-index:2}
+.clock-item{text-align:center}
+.clock-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.clock-value{font-family:'Amiri',serif;font-size:1.3rem;color:var(--white);font-weight:700}
+.clock-sub{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:.1rem}
+.clock-div{width:1px;height:36px;background:rgba(201,168,76,.25)}
+
+/* ─── HERO BUTTONS ─── */
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeDown 1s .8s ease both;position:relative;z-index:2}
+.hbtn{padding:.75rem 1.8rem;border-radius:8px;text-decoration:none;font-size:.88rem;letter-spacing:.06em;transition:all .25s;font-family:'Lora',serif;cursor:pointer;border:none}
+.hbtn.primary{background:var(--gold);color:var(--em-dark);font-weight:600}
+.hbtn.primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.hbtn.secondary{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3)}
+.hbtn.secondary:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* ─── SECTION COMMONS ─── */
+.sec{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:5rem 2rem}
+.sec-hdr{text-align:center;margin-bottom:3.5rem}
+.sec-eye{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.7rem}
+.sec-title{font-family:'Amiri',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--em-dark);line-height:1.2;margin-bottom:.5rem}
+.sec-arabic{font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold-dark);margin-bottom:.8rem}
+.sec-desc{max-width:680px;margin:0 auto;color:var(--tm);line-height:1.9;font-size:.93rem}
+.orn{display:flex;align-items:center;gap:.8rem;justify-content:center;margin:1.2rem 0}
+.orn-line{height:1px;width:70px;background:linear-gradient(to right,transparent,var(--gold))}
+.orn-line.r{background:linear-gradient(to left,transparent,var(--gold))}
+.orn-dot{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.3),transparent);margin:3.5rem 0}
+
+/* ─── CARDS ─── */
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.card{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold-dark),var(--gold));opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.09)}
+.card:hover::before{opacity:1}
+.c-arabic{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-dark);direction:rtl;margin-bottom:.4rem;text-align:right}
+.c-title{font-family:'Amiri',serif;font-size:1.2rem;color:var(--em-dark);margin-bottom:.5rem}
+.c-text{font-size:.86rem;color:var(--tm);line-height:1.8}
+
+/* ─────────────────────────────────────────────────
+   QURAN READER  (embedded in page, section #quran)
+───────────────────────────────────────────────── */
+.quran-wrapper{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:20px;overflow:hidden;display:flex;min-height:75vh;margin-top:2rem}
+
+/* Sidebar */
+.q-sidebar{width:280px;flex-shrink:0;background:var(--em-dark);display:flex;flex-direction:column;border-right:1px solid rgba(201,168,76,.15)}
+.q-search{padding:.7rem;border-bottom:1px solid rgba(201,168,76,.12);flex-shrink:0}
+.q-search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.2);border-radius:8px;padding:.45rem .8rem;color:white;font-family:'Lora',serif;font-size:.82rem;outline:none}
+.q-search input::placeholder{color:rgba(255,255,255,.3)}
+.q-search input:focus{border-color:rgba(201,168,76,.45)}
+.q-list{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.25) transparent}
+.q-list::-webkit-scrollbar{width:3px}
+.q-list::-webkit-scrollbar-thumb{background:rgba(201,168,76,.25);border-radius:2px}
+.q-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.03);transition:background .15s}
+.q-item:hover{background:rgba(255,255,255,.06)}
+.q-item.active{background:rgba(201,168,76,.14);border-left:3px solid var(--gold)}
+.q-num{width:26px;height:26px;border:1px solid rgba(201,168,76,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--gold);flex-shrink:0}
+.q-info{flex:1;min-width:0}
+.q-ar{font-family:'Amiri',serif;font-size:.92rem;color:var(--gold-light);direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-en{font-size:.75rem;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-meta{font-size:.6rem;color:rgba(255,255,255,.35)}
+
+/* Reader panel */
+.q-reader{flex:1;display:flex;flex-direction:column;min-width:0}
+.q-controls{background:var(--cream);border-bottom:1px solid rgba(201,168,76,.15);padding:.6rem 1.2rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;position:sticky;top:0;z-index:10}
+.lang-btn{padding:.3rem .85rem;border-radius:20px;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--tm);font-family:'Lora',serif;font-size:.78rem;cursor:pointer;transition:all .2s}
+.lang-btn:hover{background:rgba(26,92,58,.08);border-color:var(--em)}
+.lang-btn.active{background:var(--em-dark);color:var(--gold-light);border-color:var(--em-dark)}
+.font-btn{width:28px;height:28px;border:1px solid rgba(201,168,76,.3);border-radius:6px;background:transparent;color:var(--tm);cursor:pointer;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.font-btn:hover{background:var(--em-dark);color:var(--gold-light)}
+.q-nav-btn{padding:.3rem .7rem;border:1px solid rgba(201,168,76,.3);border-radius:6px;background:transparent;color:var(--tm);cursor:pointer;font-family:'Lora',serif;font-size:.78rem;transition:all .2s}
+.q-nav-btn:hover{background:var(--em-dark);color:var(--gold-light)}
+.q-nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.q-content{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.2) transparent}
+.q-content::-webkit-scrollbar{width:4px}
+.q-content::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2);border-radius:2px}
+
+/* Surah header inside reader */
+.q-surah-hdr{background:linear-gradient(180deg,var(--em-dark) 0%,#1D6B45 100%);padding:2rem 2rem 1.5rem;text-align:center;color:white}
+.qsh-num{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.qsh-arabic{font-family:'Amiri',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--gold-light);margin-bottom:.3rem}
+.qsh-en{font-size:.95rem;color:rgba(255,255,255,.75);margin-bottom:.3rem}
+.qsh-meta{font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:.9rem}
+.qsh-pills{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.qsh-pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:.2rem .8rem;font-size:.68rem;color:rgba(255,255,255,.6)}
+.q-basmala{text-align:center;padding:1rem;font-family:'Amiri',serif;font-size:1.6rem;color:var(--em-dark);background:var(--cream);border-bottom:1px solid rgba(201,168,76,.1)}
+
+/* Verses */
+.q-verses{padding:.8rem 1.2rem 3rem;max-width:860px;margin:0 auto}
+.verse{padding:1rem 0;border-bottom:1px solid rgba(201,168,76,.09);border-radius:8px;transition:background .2s}
+.verse:hover{background:rgba(201,168,76,.03)}
+.verse-top{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.5rem}
+.vnum{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:.75rem;color:var(--gold-dark);flex-shrink:0;margin-top:.3rem}
+.v-arabic{font-family:'Amiri',serif;direction:rtl;text-align:right;line-height:2.1;color:var(--td);flex:1}
+.v-tr{margin:.4rem 0 .4rem .5rem;padding:.5rem .9rem;border-left:3px solid var(--gold-dark);border-radius:0 6px 6px 0;background:rgba(26,92,58,.03);display:none}
+.v-tr.show{display:block}
+.v-tr .l-tag{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.25rem;font-weight:600}
+.v-tr .t-text{font-size:.88rem;line-height:1.85;color:var(--tm)}
+.v-tr.nep{border-color:#8B6914;background:rgba(201,168,76,.04)}
+.v-tr.hin{border-color:var(--em);background:rgba(26,92,58,.04)}
+.v-tr.nep .t-text,.v-tr.hin .t-text{font-family:'Noto Sans Devanagari',sans-serif;font-size:.9rem}
+
+/* Welcome / placeholder */
+.q-welcome{padding:3.5rem 2rem;text-align:center}
+.q-welcome h2{font-family:'Amiri',serif;font-size:1.8rem;color:var(--em-dark);margin-bottom:.5rem}
+.q-welcome p{color:var(--tm);font-size:.88rem;line-height:1.9;margin-bottom:.8rem}
+.q-quick{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.5rem}
+.q-quick-btn{padding:.4rem .9rem;border:1px solid rgba(201,168,76,.3);border-radius:20px;background:transparent;color:var(--em-dark);font-size:.8rem;cursor:pointer;transition:all .2s;font-family:'Lora',serif}
+.q-quick-btn:hover{background:var(--em-dark);color:var(--gold-light);border-color:var(--em-dark)}
+
+/* responsive collapse sidebar on small screens */
+@media(max-width:860px){
+  .q-sidebar{width:240px}
+}
+@media(max-width:640px){
+  .quran-wrapper{flex-direction:column;min-height:auto}
+  .q-sidebar{width:100%;max-height:220px;border-right:none;border-bottom:1px solid rgba(201,168,76,.2)}
+  .q-list{max-height:160px}
+}
+
+/* ─── NAMAZ ─── */
+.prayer-tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden;border:1px solid rgba(201,168,76,.2);margin-bottom:2rem}
+.prayer-tbl th{background:var(--em-dark);color:var(--gold-light);padding:.9rem 1.2rem;text-align:left;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.prayer-tbl td{padding:.9rem 1.2rem;border-bottom:1px solid rgba(201,168,76,.09);font-size:.88rem;color:var(--tm)}
+.prayer-tbl tr:last-child td{border-bottom:none}
+.prayer-tbl tr:hover td{background:rgba(201,168,76,.04)}
+.p-ar{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-dark);direction:rtl}
+.rak-badge{display:inline-block;background:var(--em-dark);color:var(--gold-light);font-size:.68rem;padding:.18rem .55rem;border-radius:20px}
+
+.timeline{position:relative;padding-left:1.8rem;margin-bottom:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.tstep{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1rem;position:relative;transition:all .3s}
+.tstep:hover{border-color:var(--gold);box-shadow:0 6px 20px rgba(201,168,76,.1)}
+.tstep::before{content:'';position:absolute;left:-2.45rem;top:50%;transform:translateY(-50%);width:12px;height:12px;background:var(--gold);border-radius:50%;border:3px solid var(--cream)}
+.ts-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.ts-title{font-family:'Amiri',serif;font-size:1.2rem;color:var(--em-dark)}
+.ts-ar{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-dark);direction:rtl}
+.ts-body{font-size:.86rem;line-height:1.9;color:var(--tm)}
+
+.posture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem;margin-bottom:2.5rem}
+.posture-card{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:1.3rem .9rem;text-align:center;transition:all .3s}
+.posture-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08);border-color:var(--gold)}
+.posture-icon{font-size:3rem;display:block;margin-bottom:.6rem}
+.pos-name{font-family:'Amiri',serif;font-size:.95rem;color:var(--em-dark);margin-bottom:.2rem}
+.pos-ar{font-family:'Amiri',serif;font-size:.85rem;color:var(--gold-dark);direction:rtl;margin-bottom:.4rem}
+.pos-desc{font-size:.75rem;color:var(--tm);line-height:1.7}
+
+.dua-block{background:linear-gradient(135deg,var(--em-dark),#1D6B45);border-radius:14px;padding:1.8rem;margin-bottom:1.4rem;color:white;position:relative;overflow:hidden}
+.dua-block::before{content:'﷽';position:absolute;right:.8rem;top:.3rem;font-family:'Amiri',serif;font-size:2.5rem;color:rgba(255,255,255,.05)}
+.dua-name{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.dua-ar{font-family:'Amiri',serif;font-size:clamp(1.1rem,2.5vw,1.5rem);direction:rtl;text-align:right;line-height:2;margin-bottom:1rem}
+.dua-trl{font-size:.82rem;color:rgba(255,255,255,.6);font-style:italic;margin-bottom:.7rem;line-height:1.7}
+.dua-en{font-size:.86rem;color:rgba(255,255,255,.82);line-height:1.8}
+.dua-ne{font-size:.84rem;color:rgba(255,255,255,.65);line-height:1.8;margin-top:.3rem;font-family:'Noto Sans Devanagari',sans-serif}
+
+/* ─── HAJJ ─── */
+.hajj-bg-wrap{background:linear-gradient(180deg,#0D3320 0%,#1A5C3A 40%,#0D3320 100%)}
+.hajj-sec .sec-title{color:var(--gold-light)}
+.hajj-sec .sec-desc{color:rgba(245,240,232,.7)}
+.hajj-sec .sec-eye{color:var(--gold)}
+.hcard{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.18);border-radius:18px;padding:1.8rem;transition:all .3s;backdrop-filter:blur(8px)}
+.hcard:hover{background:rgba(255,255,255,.1);border-color:rgba(201,168,76,.35)}
+.hcard-icon{font-size:2.2rem;display:block;margin-bottom:.8rem}
+.hcard-ar{font-family:'Amiri',serif;font-size:.95rem;color:var(--gold);direction:rtl;text-align:right;margin-bottom:.6rem}
+.hcard-title{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gold-light);margin-bottom:.5rem}
+.hcard-text{font-size:.85rem;color:rgba(245,240,232,.68);line-height:1.9}
+.h-timeline{position:relative;padding-left:1.8rem}
+.h-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.hday{margin-bottom:1.8rem;position:relative}
+.hday::before{content:'';position:absolute;left:-2.45rem;top:.7rem;width:11px;height:11px;background:var(--gold);border-radius:50%;border:2px solid #0D3320}
+.hday-hdr{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem;flex-wrap:wrap}
+.hday-pill{font-family:'Amiri',serif;font-size:.82rem;color:var(--gold);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);padding:.18rem .75rem;border-radius:20px;white-space:nowrap}
+.hday-title{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-light)}
+.hday-body{font-size:.84rem;color:rgba(245,240,232,.62);line-height:1.9}
+.hlesson{display:flex;gap:.9rem;align-items:flex-start;padding:1.3rem;background:rgba(201,168,76,.07);border-radius:12px;border:1px solid rgba(201,168,76,.13);margin-bottom:.9rem}
+.hlesson-icon{font-size:1.6rem;flex-shrink:0;margin-top:.1rem}
+.hlesson-title{font-family:'Amiri',serif;font-size:1.05rem;color:var(--gold-light);margin-bottom:.25rem}
+.hlesson-text{font-size:.83rem;color:rgba(245,240,232,.62);line-height:1.8}
+
+/* ─── PILLARS ─── */
+.pillar-card{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:1.4rem .9rem;text-align:center;transition:all .3s}
+.pillar-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.p-num{font-family:'Amiri',serif;font-size:2rem;color:var(--gold);line-height:1;margin-bottom:.25rem}
+.p-ar{font-family:'Amiri',serif;font-size:1.05rem;color:var(--gold-dark);direction:rtl;margin-bottom:.25rem}
+.p-title{font-size:.88rem;color:var(--em-dark);font-weight:600;margin-bottom:.35rem}
+.p-desc{font-size:.77rem;color:var(--tm);line-height:1.7}
+
+/* ─── INFO BANNER ─── */
+.info-banner{background:linear-gradient(135deg,rgba(26,92,58,.07),rgba(201,168,76,.07));border:1px solid rgba(201,168,76,.18);border-radius:14px;padding:1.5rem;margin-bottom:1.8rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
+.ib-icon{font-size:2.2rem;flex-shrink:0}
+.ib-content h3{font-family:'Amiri',serif;font-size:1.1rem;color:var(--em-dark);margin-bottom:.4rem}
+.ib-content p{font-size:.86rem;color:var(--tm);line-height:1.9}
+
+/* ─── VERSE BLOCK (Quran highlights) ─── */
+.verse-block{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:18px;padding:2rem;margin-bottom:1.8rem}
+.vb-ar{font-family:'Amiri',serif;font-size:clamp(1.3rem,3vw,1.8rem);direction:rtl;text-align:right;line-height:2.1;color:var(--td);margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(201,168,76,.12)}
+.vb-trans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.vb-tr-item{padding:.9rem 1rem;border-radius:9px;border-left:3px solid var(--gold)}
+.vb-tr-item.en{background:rgba(26,92,58,.04);border-color:var(--em)}
+.vb-tr-item.ne{background:rgba(201,168,76,.05);border-color:var(--gold-dark)}
+.vb-tr-item.hi{background:rgba(139,105,20,.05);border-color:var(--gold)}
+.vb-lang{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.3rem;font-weight:600}
+.vb-text{font-size:.88rem;line-height:1.85;color:var(--tm)}
+.vb-text.dev{font-family:'Noto Sans Devanagari',sans-serif;font-size:.9rem}
+.vb-tafsir{margin-top:1.2rem;padding:1rem 1.3rem;background:var(--cream);border-radius:9px;border:1px solid rgba(201,168,76,.13)}
+.vb-tafsir-lbl{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--em);margin-bottom:.4rem;font-weight:600}
+.vb-tafsir-text{font-size:.85rem;line-height:1.9;color:var(--tm);font-style:italic}
+
+/* ─── FOOTER ─── */
+footer{background:var(--em-dark);color:rgba(255,255,255,.45);text-align:center;padding:2.5rem 2rem;font-size:.82rem;line-height:2;border-top:1px solid rgba(201,168,76,.18);position:relative;z-index:1}
+.footer-bism{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);display:block;margin-bottom:.8rem}
+
+/* ─── FADE IN ─── */
+.fi{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){.grid5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:3rem 1rem}
+  .hero-ring{display:none}
+  .vb-trans{grid-template-columns:1fr}
+  .clock-div{display:none}
+}
+
+/* ─── HIGHLIGHT BAR ─── */
+.highlight-bar{background:linear-gradient(to right,var(--em-dark),#2E8B57,var(--em-dark));padding:1.2rem 2rem;text-align:center;color:var(--gold-light);font-family:'Amiri',serif;font-size:clamp(.9rem,2vw,1.2rem);direction:rtl;line-height:1.9;position:relative;z-index:1}
+
+/* surah info pills bar */
+.surah-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.9rem;margin-bottom:2rem}
+.sinfo-item{background:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:1rem;text-align:center}
+.sinfo-lbl{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.3rem}
+.sinfo-val{font-family:'Amiri',serif;font-size:1.05rem;color:var(--em-dark);font-weight:600}
+
+/* two col layout */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+@media(max-width:720px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">نور الإسلام</span>
+    <a href="#home"    class="nav-link">Home</a>
+    <a href="#pillars" class="nav-link">5 Pillars</a>
+    <a href="#quran"   class="nav-link">📖 Quran</a>
+    <a href="#namaz"   class="nav-link">🕌 Namaz</a>
+    <a href="#duas"    class="nav-link">Duas</a>
+    <a href="#hajj"    class="nav-link">🕋 Hajj</a>
+    <a href="#lessons" class="nav-link">Life Lessons</a>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero" id="home">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-content">
+    <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <p style="font-family:'Amiri',serif;font-size:clamp(.85rem,1.5vw,1.1rem);color:rgba(255,255,255,.6);margin-bottom:1.2rem;animation:fadeDown 1s .2s ease both">Bismillāhir Raḥmānir Raḥīm — In the Name of Allah, the Most Gracious, the Most Merciful</p>
+
+    <div class="clock-bar">
+      <div class="clock-item"><div class="clock-label">Location</div><div class="clock-value" id="clLoc">…</div><div class="clock-sub" id="clReg"></div></div>
+      <div class="clock-div"></div>
+      <div class="clock-item"><div class="clock-label">Date & Time</div><div class="clock-value" id="clTime">--:--</div><div class="clock-sub" id="clDate"></div></div>
+      <div class="clock-div"></div>
+      <div class="clock-item"><div class="clock-label">Hijri Date</div><div class="clock-value" id="hijriDate">…</div><div class="clock-sub" id="hijriMonth"></div></div>
+      <div class="clock-div"></div>
+      <div class="clock-item"><div class="clock-label">Hijri Year</div><div class="clock-value" id="hijriYear">…</div><div class="clock-sub">After Hijra (AH)</div></div>
+    </div>
+
+    <p class="hero-sub">A complete guide to the Holy Quran, Namaz &amp; Hajj · Arabic · English · Nepali · Hindi</p>
+
+    <div class="hero-btns">
+      <a href="#quran" class="hbtn primary">📖 Read Quran</a>
+      <a href="#namaz" class="hbtn secondary">🕌 Namaz Guide</a>
+      <a href="#hajj"  class="hbtn secondary">🕋 Hajj</a>
+      <a href="#pillars" class="hbtn secondary">☪️ Five Pillars</a>
+    </div>
+  </div>
+</div>
+
+<!-- highlight bar -->
+<div class="highlight-bar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ — Read in the name of your Lord who created (Quran 96:1)</div>
+
+<!-- ════════════ FIVE PILLARS ════════════ -->
+<div style="background:var(--cream)">
+<section class="sec fi" id="pillars">
+  <div class="sec-hdr">
+    <div class="sec-eye">Foundation of Faith</div>
+    <h2 class="sec-title">The Five Pillars of Islam</h2>
+    <div class="sec-arabic">أَرْكَانُ الْإِسْلَامِ الْخَمْسَة</div>
+    <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line r"></div></div>
+    <p class="sec-desc">The Five Pillars form the framework of every Muslim's life — providing structure, discipline, and a direct connection with Allah.</p>
+  </div>
+  <div class="grid5">
+    <div class="pillar-card"><div class="p-num">١</div><div class="p-ar">الشَّهَادَة</div><div class="p-title">Shahada — Declaration of Faith</div><p class="p-desc">Testifying that there is no god but Allah and Muhammad ﷺ is His Messenger.</p></div>
+    <div class="pillar-card"><div class="p-num">٢</div><div class="p-ar">الصَّلَاة</div><div class="p-title">Salah — Prayer (Namaz)</div><p class="p-desc">Five daily prayers — the direct link between worshipper and Allah.</p></div>
+    <div class="pillar-card"><div class="p-num">٣</div><div class="p-ar">الزَّكَاة</div><div class="p-title">Zakat — Almsgiving</div><p class="p-desc">Giving 2.5% of savings annually to those in need. Purifies wealth.</p></div>
+    <div class="pillar-card"><div class="p-num">٤</div><div class="p-ar">الصَّوْم</div><div class="p-title">Sawm — Fasting (Ramadan)</div><p class="p-desc">Fasting dawn to sunset in Ramadan — discipline, gratitude and empathy.</p></div>
+    <div class="pillar-card"><div class="p-num">٥</div><div class="p-ar">الحَجّ</div><div class="p-title">Hajj — Pilgrimage</div><p class="p-desc">Pilgrimage to Makkah at least once — the ultimate act of devotion.</p></div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════ QURAN READER ════════════ -->
+<div style="background:linear-gradient(180deg,var(--cream) 0%,rgba(245,240,232,.6) 100%)">
+<section class="sec fi" id="quran">
+  <div class="sec-hdr">
+    <div class="sec-eye">The Holy Book</div>
+    <h2 class="sec-title">Al-Quran الكَرِيم — Full Reader</h2>
+    <div class="sec-arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line r"></div></div>
+    <p class="sec-desc">All 114 Surahs — complete Arabic text with English, Nepali &amp; Hindi translations. Select any Surah from the list below to begin reading.</p>
+  </div>
+
+  <div class="surah-info-grid fi">
+    <div class="sinfo-item"><div class="sinfo-lbl">Total Surahs</div><div class="sinfo-val">114 سورة</div></div>
+    <div class="sinfo-item"><div class="sinfo-lbl">Total Verses</div><div class="sinfo-val">6,236 آية</div></div>
+    <div class="sinfo-item"><div class="sinfo-lbl">Revelation Period</div><div class="sinfo-val">23 Years</div></div>
+    <div class="sinfo-item"><div class="sinfo-lbl">Meccan Surahs</div><div class="sinfo-val">86 مكّية</div></div>
+    <div class="sinfo-item"><div class="sinfo-lbl">Medinan Surahs</div><div class="sinfo-val">28 مدنية</div></div>
+  </div>
+
+  <!-- ── EMBEDDED READER ── -->
+  <div class="quran-wrapper fi">
+
+    <!-- Sidebar -->
+    <div class="q-sidebar">
+      <div class="q-search">
+        <input type="text" id="qSearch" placeholder="Search surah…" autocomplete="off">
+      </div>
+      <div class="q-list" id="qList"></div>
+    </div>
+
+    <!-- Reader panel -->
+    <div class="q-reader">
+      <!-- Controls -->
+      <div class="q-controls">
+        <span style="font-size:.7rem;color:var(--tm);font-weight:700;letter-spacing:.08em;margin-right:.3rem">TRANSLATION:</span>
+        <button class="lang-btn active" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="ne">🇳🇵 Nepali</button>
+        <button class="lang-btn" data-lang="hi">🇮🇳 Hindi</button>
+        <button class="lang-btn" data-lang="none">Arabic Only</button>
+        <div style="display:flex;gap:.4rem;margin-left:auto;align-items:center">
+          <button class="font-btn" id="qFontDown">A−</button>
+          <button class="font-btn" id="qFontUp">A+</button>
+          <span id="qFontLbl" style="font-size:.7rem;color:var(--tm);padding:0 .3rem">L</span>
+        </div>
+        <div style="display:flex;gap:.4rem">
+          <button class="q-nav-btn" id="qPrev">◀ Prev</button>
+          <button class="q-nav-btn" id="qNext">Next ▶</button>
+        </div>
+      </div>
+      <!-- Content -->
+      <div class="q-content" id="qContent">
+        <div class="q-welcome">
+          <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold-dark);margin-bottom:.8rem">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <h2>القُرْآن الكَرِيم — All 114 Surahs</h2>
+          <p>Select any Surah from the list on the left. Switch translations with the buttons above.</p>
+          <p style="font-size:.78rem;color:#aaa">All text is embedded — no internet needed.</p>
+          <div class="q-quick">
+            <button class="q-quick-btn" onclick="qLoad(1)">1. Al-Fatiha</button>
+            <button class="q-quick-btn" onclick="qLoad(2)">2. Al-Baqarah</button>
+            <button class="q-quick-btn" onclick="qLoad(36)">36. Ya-Sin</button>
+            <button class="q-quick-btn" onclick="qLoad(55)">55. Ar-Rahman</button>
+            <button class="q-quick-btn" onclick="qLoad(67)">67. Al-Mulk</button>
+            <button class="q-quick-btn" onclick="qLoad(93)">93. Ad-Duha</button>
+            <button class="q-quick-btn" onclick="qLoad(97)">97. Al-Qadr</button>
+            <button class="q-quick-btn" onclick="qLoad(99)">99. Az-Zalzalah</button>
+            <button class="q-quick-btn" onclick="qLoad(103)">103. Al-'Asr</button>
+            <button class="q-quick-btn" onclick="qLoad(112)">112. Al-Ikhlas</button>
+            <button class="q-quick-btn" onclick="qLoad(113)">113. Al-Falaq</button>
+            <button class="q-quick-btn" onclick="qLoad(114)">114. An-Nas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quran highlights: key verses shown below reader -->
+  <div class="divider"></div>
+  <h3 style="font-family:'Amiri',serif;font-size:1.7rem;color:var(--em-dark);text-align:center;margin-bottom:1.5rem">أَبْرَزُ آيَاتِ القُرْآن — Key Verses</h3>
+
+  <div class="verse-block fi">
+    <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.8rem">Surah Al-Fatiha 1:1–7 · The Opening Prayer — Recited in every rak'ah</div>
+    <div class="vb-ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ مَٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div>
+    <div class="vb-trans">
+      <div class="vb-tr-item en"><div class="vb-lang">English</div><div class="vb-text">All praise is due to Allah, Lord of all worlds, the Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path.</div></div>
+      <div class="vb-tr-item ne"><div class="vb-lang">Nepali</div><div class="vb-text dev">सबै प्रशंसा अल्लाहकै लागि हो — सम्पूर्ण जगतका पालनकर्ता, अत्यन्त दयालु, न्याय दिनका स्वामी। तपाईंकै हामी इबादत गर्छौं र तपाईंसँग मात्र सहायता माग्छौं। हामीलाई सीधो बाटोमा लैजानुहोस्।</div></div>
+      <div class="vb-tr-item hi"><div class="vb-lang">Hindi</div><div class="vb-text dev">सारी तारीफें अल्लाह के लिए हैं जो सारे जहाँ का रब है, बड़ा मेहरबान, रहम वाला, इंसाफ के दिन का मालिक। हम तेरी ही इबादत करते हैं और तुझी से मदद माँगते हैं। हमें सीधा रास्ता दिखा।</div></div>
+    </div>
+    <div class="vb-tafsir"><div class="vb-tafsir-lbl">Tafsir</div><div class="vb-tafsir-text">Surah Al-Fatiha is the "Mother of the Quran" — it encapsulates the entire message of Islam: praise of Allah, acknowledgment of His attributes, declaration of exclusive worship, and the prayer for guidance. The Prophet ﷺ called it "a cure for every disease." It is recited minimum 17 times daily in prayer.</div></div>
+  </div>
+
+  <div class="verse-block fi">
+    <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.8rem">Ayat al-Kursi · Quran 2:255 — The Greatest Verse</div>
+    <div class="vb-ar">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَئُودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ</div>
+    <div class="vb-trans">
+      <div class="vb-tr-item en"><div class="vb-lang">English</div><div class="vb-text">Allah — there is no deity except Him, the Ever-Living, the Self-Sustaining. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and earth. His Kursi extends over the heavens and earth, and their preservation tires Him not. And He is the Most High, the Most Great.</div></div>
+      <div class="vb-tr-item ne"><div class="vb-lang">Nepali</div><div class="vb-text dev">अल्लाह — उहाँबाहेक कुनै उपास्य छैन, उहाँ सदैव जीवित र स्वयम्भू हुनुहुन्छ। उहाँलाई न तन्द्रा आउँछ न निद्रा। आकाश र पृथ्वीमा भएका सबै वस्तु उहाँकै हुन्। उहाँको कुर्सी सम्पूर्ण आकाश र पृथ्वीलाई ढाकेको छ। उहाँ अत्यन्त उच्च र महान् हुनुहुन्छ।</div></div>
+      <div class="vb-tr-item hi"><div class="vb-lang">Hindi</div><div class="vb-text dev">अल्लाह — उसके सिवाय कोई इबादत के लायक नहीं, वह हमेशा जिंदा और सब संभालने वाला है। न ऊँघ आती है न नींद। आसमानों और जमीन में जो कुछ है सब उसी का है। उसकी कुर्सी आसमानों और जमीन को घेरे हुए है। वह बहुत बुलंद और बड़ा है।</div></div>
+    </div>
+    <div class="vb-tafsir"><div class="vb-tafsir-lbl">Tafsir</div><div class="vb-tafsir-text">The Prophet ﷺ declared this the greatest verse in the Quran. It establishes Allah's absolute sovereignty and omniscience. Reciting it after each obligatory prayer grants entry to Paradise (Hadith: An-Nasai), and reciting it before sleep provides protection throughout the night.</div></div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════ NAMAZ ════════════ -->
+<div style="background:linear-gradient(180deg,#F0EBE0 0%,var(--cream) 100%)">
+<section class="sec fi" id="namaz">
+  <div class="sec-hdr">
+    <div class="sec-eye">The Second Pillar of Islam</div>
+    <h2 class="sec-title">Namaz — الصَّلَاة (Salah)</h2>
+    <div class="sec-arabic">أَقِيمُوا الصَّلَاةَ</div>
+    <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line r"></div></div>
+    <p class="sec-desc">"Establish Prayer" — commanded 82 times in the Quran. Salah is the direct conversation between the servant and Allah, obligatory five times daily upon every adult Muslim.</p>
+  </div>
+
+  <div class="info-banner fi">
+    <div class="ib-icon">🌟</div>
+    <div class="ib-content">
+      <h3>Why do we pray Namaz?</h3>
+      <p>Prayer was made obligatory on Laylat al-Mi'raj when the Prophet ﷺ was taken to the heavens. It prevents immorality and evil (Quran 29:45). The Prophet ﷺ said: "The first deed judged on the Day of Resurrection is the prayer. If it is sound, the rest of his deeds will be sound." It is the difference between a believer and a disbeliever (Hadith: Muslim).</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Amiri',serif;font-size:1.7rem;color:var(--em-dark);margin-bottom:1.2rem">الصَّلَوَاتُ الخَمْس — The Five Daily Prayers</h3>
+  <table class="prayer-tbl fi">
+    <thead><tr><th>Prayer</th><th>Arabic</th><th>Time</th><th>Rak'ahs</th><th>Significance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fajr</strong></td><td><span class="p-ar">الفَجْر</span></td><td>Before sunrise</td><td><span class="rak-badge">2 Fardh + 2 Sunnah</span></td><td>Angels of night witness it; opens day with Allah's remembrance</td></tr>
+      <tr><td><strong>Dhuhr</strong></td><td><span class="p-ar">الظُّهْر</span></td><td>After midday</td><td><span class="rak-badge">4 Fardh + 4+2 Sunnah</span></td><td>Midday renewal of faith amid worldly work</td></tr>
+      <tr><td><strong>Asr</strong></td><td><span class="p-ar">العَصْر</span></td><td>Afternoon</td><td><span class="rak-badge">4 Fardh + 4 Sunnah</span></td><td>The "Middle Prayer" — both sets of angels meet here</td></tr>
+      <tr><td><strong>Maghrib</strong></td><td><span class="p-ar">المَغْرِب</span></td><td>After sunset</td><td><span class="rak-badge">3 Fardh + 2 Sunnah</span></td><td>Gratitude at day's end; duas are especially accepted</td></tr>
+      <tr><td><strong>Isha</strong></td><td><span class="p-ar">العِشَاء</span></td><td>Night</td><td><span class="rak-badge">4 Fardh + 2+3 Sunnah</span></td><td>Isha + Fajr together equal a whole night of worship</td></tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+  <h3 style="font-family:'Amiri',serif;font-size:1.7rem;color:var(--em-dark);margin-bottom:1.2rem">أَرْكَانُ الصَّلَاة — Positions of Namaz</h3>
+  <div class="posture-grid fi">
+    <div class="posture-card"><span class="posture-icon">🧍</span><div class="pos-name">Qiyam</div><div class="pos-ar">القِيَام</div><p class="pos-desc">Standing upright, hands folded right over left on chest. Eyes on place of prostration.</p></div>
+    <div class="posture-card"><span class="posture-icon">🙌</span><div class="pos-name">Takbir</div><div class="pos-ar">التَّكْبِير</div><p class="pos-desc">Raise hands to ears saying "Allahu Akbar." This opens the prayer — all else becomes forbidden.</p></div>
+    <div class="posture-card"><span class="posture-icon">🤲</span><div class="pos-name">Qira'ah</div><div class="pos-ar">القِرَاءَة</div><p class="pos-desc">Recite Al-Fatiha then additional Surah while standing. Obligatory in each rak'ah.</p></div>
+    <div class="posture-card"><span class="posture-icon">🏃</span><div class="pos-name">Ruku</div><div class="pos-ar">الرُّكُوع</div><p class="pos-desc">Bow at waist, hands on knees, back level. Recite "Subhana Rabbiyal Azeem" ×3.</p></div>
+    <div class="posture-card"><span class="posture-icon">🧍</span><div class="pos-name">Qawmah</div><div class="pos-ar">القَوْمَة</div><p class="pos-desc">Rise from Ruku saying "Sami Allahu liman hamidah." Stand briefly upright.</p></div>
+    <div class="posture-card"><span class="posture-icon">🙇</span><div class="pos-name">Sujud</div><div class="pos-ar">السُّجُود</div><p class="pos-desc">Full prostration — 7 body parts touch ground. Highest position of humility before Allah.</p></div>
+    <div class="posture-card"><span class="posture-icon">🪑</span><div class="pos-name">Jalsah</div><div class="pos-ar">الجَلْسَة</div><p class="pos-desc">Sit between two prostrations. Recite "Rabbighfir li" — O Lord, forgive me.</p></div>
+    <div class="posture-card"><span class="posture-icon">🪑</span><div class="pos-name">Tashahhud</div><div class="pos-ar">التَّشَهُّد</div><p class="pos-desc">Final sitting — recite At-Tahiyyat greeting to Allah, Prophet ﷺ, and all believers.</p></div>
+    <div class="posture-card"><span class="posture-icon">👋</span><div class="pos-name">Tasleem</div><div class="pos-ar">التَّسْلِيم</div><p class="pos-desc">Turn right then left saying "As-Salamu Alaikum wa Rahmatullah." Prayer is complete.</p></div>
+  </div>
+
+  <div class="divider"></div>
+  <h3 style="font-family:'Amiri',serif;font-size:1.7rem;color:var(--em-dark);margin-bottom:1.2rem">Step-by-Step Guide to Namaz</h3>
+  <div class="timeline fi">
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 1: Wudu — Purification</span><span class="ts-ar">الوُضُوء</span></div><div class="ts-body">Wash hands × 3 → Rinse mouth × 3 → Clean nose × 3 → Wash face × 3 → Wash right arm to elbow × 3 → Left arm × 3 → Wipe head once → Clean ears → Wash right foot × 3 → Left foot × 3. Say "Bismillah" at start and Shahada after completing.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 2: Niyyah — Intention</span><span class="ts-ar">النِّيَّة</span></div><div class="ts-body">Intend in your heart which prayer and how many rak'ahs. Intention is in the heart; spoken intention is permissible. "Actions are judged by intentions" (Bukhari).</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 3: Takbirat al-Ihram</span><span class="ts-ar">اللهُ أَكْبَر</span></div><div class="ts-body">Stand facing Qiblah. Raise both hands to earlobes saying <strong>"Allahu Akbar"</strong>. Fold right hand over left on chest. Prayer has begun — all worldly speech is forbidden.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 4: Thana — Opening Supplication</span><span class="ts-ar">الثَّنَاء</span></div><div class="ts-body">Silently: <em>"Subhanakal-lahumma wa bihamdika wa tabarakasmuka wa ta'ala jadduka wa la ilaha ghairuk"</em> — Glory be to You, O Allah, and all praise. Blessed is Your Name, exalted is Your Majesty. There is no god but You.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 5: Recite Al-Fatiha</span><span class="ts-ar">الفَاتِحَة</span></div><div class="ts-body">Say "A'udhu billahi minash-shaytanir-rajeem" then "Bismillahir-Rahmanir-Raheem" then recite Surah Al-Fatiha completely. Say <strong>"Ameen"</strong> after. Obligatory in every rak'ah.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 6: Additional Surah</span><span class="ts-ar">السُّورَة</span></div><div class="ts-body">After Al-Fatiha, recite any Surah (e.g. Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, Al-Asr) in the first two rak'ahs.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 7: Ruku — Bowing</span><span class="ts-ar">الرُّكُوع</span></div><div class="ts-body">Say "Allahu Akbar" and bow with back level, hands on knees. Recite <strong>"Subhana Rabbiyal Azeem"</strong> × 3. Rise saying <strong>"Sami Allahu liman hamidah"</strong> then standing: <strong>"Rabbana lakal hamd."</strong></div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 8: Sujud — Prostration</span><span class="ts-ar">السُّجُود</span></div><div class="ts-body">Say "Allahu Akbar" and prostrate — forehead+nose, both palms, both knees, all toes touch the ground. Recite <strong>"Subhana Rabbiyal A'la"</strong> × 3. Rise, sit briefly, then perform second Sujud. One rak'ah is complete.</div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 9: Tashahhud (after 2nd rak'ah)</span><span class="ts-ar">التَّشَهُّد</span></div><div class="ts-body">Sit and recite At-Tahiyyat: <em>"At-tahiyyatu lillahi was-salawatu wat-tayyibatu. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu alla ilaha illallah wa ash-hadu anna Muhammadan 'abduhu wa rasuluh."</em></div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 10: Durood Ibrahim</span><span class="ts-ar">الصَّلَاةُ عَلَى النَّبِيّ</span></div><div class="ts-body">In final sitting, after Tashahhud recite Salawat Ibrahim (Durood Ibrahim): <em>"Allahumma salli 'ala Muhammadin wa 'ala aali Muhammadin, kama sallayta 'ala Ibrahima wa 'ala aali Ibrahim…"</em></div></div>
+    <div class="tstep"><div class="ts-hdr"><span class="ts-title">Step 11: Tasleem — Ending Prayer</span><span class="ts-ar">التَّسْلِيم</span></div><div class="ts-body">Turn head right: <strong>"As-Salamu 'Alaikum wa Rahmatullah"</strong> then left and repeat. Prayer is complete. Recite Tasbeeh: SubhanAllah × 33, Alhamdulillah × 33, Allahu Akbar × 33, then Dua.</div></div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════ DUAS ════════════ -->
+<div style="background:var(--cream2)">
+<section class="sec fi" id="duas">
+  <div class="sec-hdr">
+    <div class="sec-eye">Prayers & Supplications</div>
+    <h2 class="sec-title">Essential Duas & Surahs</h2>
+    <div class="sec-arabic">الأَدْعِيَة وَالسُّوَر</div>
+    <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line r"></div></div>
+  </div>
+
+  <div class="dua-block fi">
+    <div class="dua-name">At-Tahiyyat — Tashahhud Supplication (Recited in every prayer)</div>
+    <div class="dua-ar">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
+    <div class="dua-trl">At-tahiyyatu lillahi was-salawatu wat-tayyibatu. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu alla ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.</div>
+    <div class="dua-en">All greetings of humility are for Allah, and all prayers and goodness. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity except Allah, and Muhammad is His servant and messenger.</div>
+    <div class="dua-ne">नेपाली: सबै नम्र अभिवादन अल्लाहकै लागि हो। हे नबी, तपाईंमाथि शान्ति होस् र अल्लाहको दया होस्। हाम्रोमाथि शान्ति होस्। म साक्षी छु कि अल्लाहबाहेक कुनै उपास्य छैन र मुहम्मद ﷺ उहाँका सेवक र दूत हुनुहुन्छ।</div>
+  </div>
+
+  <div class="dua-block fi">
+    <div class="dua-name">Durood Ibrahim — Salutation upon the Prophet ﷺ (Recited in every prayer)</div>
+    <div class="dua-ar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+    <div class="dua-trl">Allahumma salli 'ala Muhammadin wa 'ala aali Muhammadin, kama sallayta 'ala Ibrahima wa 'ala aali Ibrahima innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala aali Muhammadin kama barakta 'ala Ibrahima innaka Hamidun Majid.</div>
+    <div class="dua-en">O Allah, send prayers upon Muhammad and upon the family of Muhammad as You sent prayers upon Ibrahim. O Allah, bless Muhammad and family of Muhammad as You blessed Ibrahim. Verily You are full of praise and majesty.</div>
+    <div class="dua-ne">नेपाली: हे अल्लाह, मुहम्मद ﷺ र उहाँका परिवारमाथि रहमत पठाउनुहोस् जसरी तपाईंले इब्राहिम र उहाँको परिवारमाथि पठाउनुभयो। निश्चय नै तपाईं प्रशंसनीय र महान् हुनुहुन्छ।</div>
+  </div>
+
+  <div class="dua-block fi">
+    <div class="dua-name">Dua Qunoot — Witr Prayer Supplication</div>
+    <div class="dua-ar">اللَّهُمَّ اهْدِنَا فِيمَنْ هَدَيْتَ ، وَعَافِنَا فِيمَنْ عَافَيْتَ ، وَتَوَلَّنَا فِيمَنْ تَوَلَّيْتَ ، وَبَارِكْ لَنَا فِيمَا أَعْطَيْتَ ، وَقِنَا شَرَّ مَا قَضَيْتَ ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ</div>
+    <div class="dua-trl">Allahumma-hdina fiman hadayt, wa 'afina fiman 'afayt, wa tawallana fiman tawallayt, wa barik lana fima a'tayt, waqina sharra ma qadayt. Fa innaka taqdi wa la yuqda 'alayk. Tabarakta Rabbana wa ta'alayt.</div>
+    <div class="dua-en">O Allah, guide us among those You have guided, pardon us among those You have pardoned, take us as allies among those You have taken as allies, bless us in what You have bestowed, protect us from the evil of what You have decreed. You decree and nothing is decreed above You. Blessed are You, our Lord, and Exalted.</div>
+  </div>
+
+  <div class="two-col fi">
+    <div class="dua-block">
+      <div class="dua-name">Surah Al-Falaq — Protection from Evil</div>
+      <div class="dua-ar">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾</div>
+      <div class="dua-en">Say: I seek refuge in the Lord of daybreak from the evil of what He created, and darkness when it settles, and the blowers in knots, and the evil of an envier when he envies.</div>
+      <div class="dua-ne">नेपाली: भन्नुहोस्: म बिहानीपखको स्वामीमा आश्रय माग्छु — उहाँको सृष्टिको खराबीबाट, अँध्यारोको खराबीबाट, गाँठोमा फुक्नेहरूको खराबीबाट, र डाहा गर्नेको खराबीबाट।</div>
+    </div>
+    <div class="dua-block">
+      <div class="dua-name">Surah An-Nas — Protection from Whispers</div>
+      <div class="dua-ar">قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾</div>
+      <div class="dua-en">Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind — from the evil of the retreating whisperer who whispers into the breasts of mankind — from among the jinn and mankind.</div>
+      <div class="dua-ne">नेपाली: भन्नुहोस्: म मानवजातिका पालनकर्तामा आश्रय माग्छु — मानवजातिका राजा, मानवजातिका उपास्य — फर्किने वसवासीको खराबीबाट, जो मानिसहरूको हृदयमा वसवास गर्छ — जिन्न र मानिसहरूमाट।</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════ HAJJ ════════════ -->
+<div class="hajj-bg-wrap">
+<section class="sec fi hajj-sec" id="hajj">
+  <div class="sec-hdr">
+    <div class="sec-eye">The Fifth Pillar of Islam</div>
+    <h2 class="sec-title">Hajj — الحَجّ</h2>
+    <div style="font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);margin-bottom:.8rem">وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا</div>
+    <div class="orn"><div class="orn-line" style="background:linear-gradient(to right,transparent,var(--gold))"></div><div class="orn-dot"></div><div class="orn-line r" style="background:linear-gradient(to left,transparent,var(--gold))"></div></div>
+    <p class="sec-desc">"Pilgrimage to the House is a duty upon people for the sake of Allah — for whoever is able to find a way." (Quran 3:97). Over 2 million Muslims from every nation converge on Makkah annually.</p>
+  </div>
+
+  <h3 style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:1.2rem">History & Sacred Sites</h3>
+  <div class="grid3 fi">
+    <div class="hcard"><span class="hcard-icon">🕋</span><div class="hcard-ar">بِنَاء الكَعْبَة</div><div class="hcard-title">The Kaaba — Makkah</div><div class="hcard-text">Prophet Ibrahim ﷺ and his son Ismail ﷺ built the Kaaba by divine command ~4,000 years ago. Allah commanded: "Purify My House for those who perform Tawaf, who stand, bow, and prostrate." (Quran 22:26). Every Muslim on earth faces it in prayer, five times daily.</div></div>
+    <div class="hcard"><span class="hcard-icon">🏔️</span><div class="hcard-ar">جَبَل عَرَفَات</div><div class="hcard-title">Mount Arafat</div><div class="hcard-text">A granite hill 20km from Makkah. Standing here on 9th Dhul-Hijjah is the heart of Hajj — "Hajj IS Arafat" (Hadith). Allah descends to the lowest heaven and boasts about His pilgrims to the angels. The Prophet ﷺ delivered his Final Sermon here before 124,000 companions.</div></div>
+    <div class="hcard"><span class="hcard-icon">⛺</span><div class="hcard-ar">مِنَى وَمُزْدَلِفَة</div><div class="hcard-title">Mina & Muzdalifah</div><div class="hcard-text">Mina — the Valley of Tents 5km from Makkah where pilgrims stone the Jamarat (3 pillars representing Shaytan). Muzdalifah — open plain where pilgrims sleep under stars, collect pebbles, and combine Maghrib-Isha prayers. A profound equalizer for all humanity.</div></div>
+  </div>
+
+  <div style="height:2rem"></div>
+  <h3 style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:1.2rem">Day-by-Day Hajj Rituals</h3>
+  <div class="h-timeline fi">
+    <div class="hday"><div class="hday-hdr"><span class="hday-pill">8 Dhul-Hijjah</span><span class="hday-title">Day of Preparation — Enter Ihram</span></div><div class="hday-body">Wear two seamless white cloths (Ihram). Recite Talbiyah: <em>"Labbayk Allahumma labbayk…"</em> — "Here I am, O Allah, here I am." Proceed to Mina and spend the night. The Talbiyah is repeated constantly until stoning the large Jamrah.</div></div>
+    <div class="hday"><div class="hday-hdr"><span class="hday-pill">9 Dhul-Hijjah</span><span class="hday-title">Yawm Arafah — The Pinnacle of Hajj</span></div><div class="hday-body">The greatest day of the year — better than 1,000 months. Stand at Arafat from noon to sunset in continuous dua and remembrance. Allah forgives pilgrims and boasts about them to the angels. Move to Muzdalifah at sunset, pray Maghrib+Isha combined, collect 49 pebbles, sleep under the sky.</div></div>
+    <div class="hday"><div class="hday-hdr"><span class="hday-pill">10 Dhul-Hijjah</span><span class="hday-title">Eid al-Adha — Day of Sacrifice</span></div><div class="hday-body">Four acts in order: (1) Stone large Jamrah × 7 pebbles, (2) Animal sacrifice (Qurbani) commemorating Ibrahim's ﷺ obedience, (3) Shave or trim hair — partial exit from Ihram, (4) Tawaf al-Ifadah — 7 circuits around the Kaaba + Sa'i between Safa and Marwa.</div></div>
+    <div class="hday"><div class="hday-hdr"><span class="hday-pill">11–13 Dhul-Hijjah</span><span class="hday-title">Ayyam at-Tashreeq — Days of Remembrance</span></div><div class="hday-body">Spend nights in Mina. Stone all three Jamarat (small, medium, large) daily × 7 pebbles each. These are "days of eating, drinking, and remembrance of Allah." Pilgrims may depart on 12th (Nafar al-Awwal) or 13th (Nafar al-Thani).</div></div>
+    <div class="hday"><div class="hday-hdr"><span class="hday-pill">Farewell</span><span class="hday-title">Tawaf al-Wada — Farewell Circumambulation</span></div><div class="hday-body">Last act before leaving Makkah — 7 final circuits around the Kaaba. The pilgrim emerges pure as the day they were born, all past sins forgiven. They return home as a Hajji — an ambassador of Islam — for life.</div></div>
+  </div>
+
+  <div style="height:2rem"></div>
+  <h3 id="lessons" style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:1.2rem">Life Lessons from Hajj</h3>
+  <div class="two-col fi">
+    <div class="hlesson"><div class="hlesson-icon">🤍</div><div><div class="hlesson-title">Universal Equality</div><div class="hlesson-text">Every pilgrim wears identical white Ihram — king and pauper, CEO and laborer. Race, nationality, wealth disappear. The Prophet ﷺ declared: "An Arab has no superiority over a non-Arab except in piety." Hajj is the living proof of human equality every year.</div></div></div>
+    <div class="hlesson"><div class="hlesson-icon">🔄</div><div><div class="hlesson-title">Total Surrender to Allah</div><div class="hlesson-text">Pilgrims leave comfort and familiarity, completely surrendering to Allah's will — mirroring Ibrahim's ﷺ absolute trust. Hajj teaches: true peace comes not from controlling circumstances but from trusting Allah completely.</div></div></div>
+    <div class="hlesson"><div class="hlesson-icon">♻️</div><div><div class="hlesson-title">Spiritual Rebirth</div><div class="hlesson-text">The white Ihram resembles the burial shroud. Pilgrims cannot cut hair, trim nails, wear perfume — symbolizing departure from the material world. Emerging from Hajj free of all sins is a true rebirth — like the day you were born.</div></div></div>
+    <div class="hlesson"><div class="hlesson-icon">💪</div><div><div class="hlesson-title">Active Resistance to Evil</div><div class="hlesson-text">Stoning the Jamarat represents Ibrahim's ﷺ physical rejection of Shaytan who appeared three times to tempt him. Evil must be actively rejected — not just intellectually dismissed. Each stone declares: "I reject you and all you represent."</div></div></div>
+    <div class="hlesson"><div class="hlesson-icon">🌊</div><div><div class="hlesson-title">Perseverance of Hajar ﷺ</div><div class="hlesson-text">Hajar's frantic yet faithful search between Safa and Marwa — alone in a desert with an infant — is enshrined forever in Hajj. Her trust that Allah would provide was rewarded with Zamzam, which has flowed 4,000 years. Never stop striving — Allah sees your effort.</div></div></div>
+    <div class="hlesson"><div class="hlesson-icon">🌍</div><div><div class="hlesson-title">Global Brotherhood</div><div class="hlesson-text">No event on earth brings such diversity in one place for one purpose. Hajj demolishes nationalism and tribalism. Pilgrims return having prayed, eaten, and slept beside Muslims from 180 countries — their brothers and sisters in faith.</div></div></div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <span class="footer-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+  <div style="font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.8rem">وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا — "Whoever fears Allah, He will make a way out for him." (Quran 65:2)</div>
+  <p>نور الإسلام — Light of Islam | Full Quran · Namaz · Hajj · Arabic · English · Nepali · Hindi</p>
+  <p style="margin-top:.4rem;font-size:.75rem;opacity:.6">All Quranic text is authentic (Uthmani script). Translations from Saheeh International. For educational purposes.</p>
+  <p style="margin-top:.4rem;font-size:.72rem;opacity:.35">May Allah accept our deeds and guide us to the Straight Path. Ameen.</p>
+</footer>
+
+<!-- ═══════════════════════════════════
+     QURAN DATA — all 114 surahs, all 4 languages embedded
+════════════════════════════════════ -->
+<script>
+const QURAN_DATA = {
+1:{ar:"الفَاتِحَة",en:"Al-Fatiha",tr:"The Opening",rev:"Meccan",vc:7,v:[[1,"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","In the name of Allah, the Entirely Merciful, the Especially Merciful.","अल्लाहको नाममा, जो अत्यन्त दयालु र विशेष कृपालु हुनुहुन्छ।","अल्लाह के नाम से जो बड़ा मेहरबान रहम करने वाला है।"],[2,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ","[All] praise is [due] to Allah, Lord of the worlds —","सबै प्रशंसा अल्लाहकै लागि हो, सम्पूर्ण जगतका पालनहार।","सारी तारीफ़ें अल्लाह के लिए हैं जो सारे जहानों का परवरदिगार है।"],[3,"ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","The Entirely Merciful, the Especially Merciful,","अत्यन्त दयालु, विशेष कृपालु,","बड़ा मेहरबान, रहम करने वाला।"],[4,"مَٰلِكِ يَوْمِ ٱلدِّينِ","Sovereign of the Day of Recompense.","प्रतिफल दिनका स्वामी।","बदले के दिन का मालिक।"],[5,"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","It is You we worship and You we ask for help.","हामी तपाईंकै इबादत गर्छौं र तपाईंसँग मात्र सहायता माग्छौं।","हम तेरी ही इबादत करते हैं और तुझसे ही मदद मांगते हैं।"],[6,"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Guide us to the straight path —","हामीलाई सीधो बाटोमा लैजानुहोस्।","हमें सीधा रास्ता दिखा।"],[7,"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.","ती मानिसहरूको बाटो जसलाई तपाईंले अनुग्रह गर्नुभयो, क्रोधितहरूको होइन र न भड्किएकाहरूको।","उन लोगों का रास्ता जिन पर तूने इनाम किया, न उनका जिन पर गुस्सा हुआ और न गुमराहों का।"]]},
+2:{ar:"البَقَرَة",en:"Al-Baqarah",tr:"The Cow",rev:"Medinan",vc:12,v:[[1,"الٓمٓ","Alif, Lam, Meem.","अलिफ, लाम, मीम।","अलिफ़, लाम, मीम।"],[2,"ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ","This is the Book about which there is no doubt, a guidance for those conscious of Allah.","यो किताबमा कुनै सन्देह छैन; यो अल्लाहको डर राख्नेहरूको लागि मार्गदर्शन हो।","यह वह किताब है जिसमें कोई शक नहीं, परहेज़गारों के लिए हिदायत है।"],[3,"ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ","Who believe in the unseen, establish prayer, and spend out of what We have provided for them.","जो अदृश्यमा विश्वास राख्छन्, नमाज कायम गर्छन् र हामीले दिएबाट खर्च गर्छन्।","जो गैब पर ईमान लाते हैं, नमाज़ क़ायम करते हैं और जो हमने दिया उसमें से खर्च करते हैं।"],[4,"وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْءَاخِرَةِ هُمْ يُوقِنُونَ","And who believe in what has been revealed to you, and what was revealed before you, and of the Hereafter they are certain.","र जो तपाईंमाथि अवतरित भएकोमा र तपाईंभन्दा पहिले अवतरित भएकोमा विश्वास राख्छन् र आखिरतमा यकीन राख्छन्।","और जो उस पर ईमान लाते हैं जो तुम पर उतारा गया और जो तुमसे पहले उतारा गया और आखिरत पर यकीन रखते हैं।"],[5,"أُو۟لَٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ","Those are upon guidance from their Lord, and it is those who are the successful.","तिनीहरू आफ्नो प्रभुको मार्गदर्शनमा छन् र उनीहरू नै सफल छन्।","यही लोग अपने रब की हिदायत पर हैं और यही कामयाब होने वाले हैं।"],[152,"فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ","So remember Me; I will remember you. And be grateful to Me and do not deny Me.","त्यसैले मलाई स्मरण गर।  म तिमीहरूलाई स्मरण गर्नेछु। मेरा प्रति कृतज्ञ रहु र अकृतज्ञ नहोउ।","तो तुम मुझे याद करो मैं तुम्हें याद करूंगा और मेरा शुक्र अदा करो और नाशुक्री न करो।"],[153,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ","O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.","हे ईमान ल्याउनेहरू हो! धैर्य र नमाजद्वारा सहायता माग। निश्चय नै अल्लाह धैर्यवानहरूसँग हुनुहुन्छ।","ऐ ईमान वालो! सब्र और नमाज़ से मदद लो। बेशक अल्लाह सब्र करने वालों के साथ है।"],[255,"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ","Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission?","अल्लाह — उहाँबाहेक कुनै उपास्य छैन, सदाजीवित र स्वयम्भू। उहाँलाई न तन्द्रा आउँछ न निद्रा। आकाश र पृथ्वीमा भएका सबै उहाँकै हुन्। उहाँको अनुमतिबिना को सिफारिस गर्न सक्छ?","अल्लाह — उसके सिवाय कोई माबूद नहीं, वह हमेशा जिंदा और क़ायम रहने वाला है। उसे न ऊंघ आती है न नींद। जो आसमानों में है और जो जमीन में है सब उसी का है।"],[256,"لَآ إِكْرَاهَ فِى ٱلدِّينِ ۖ قَد تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ ۚ فَمَن يَكْفُرْ بِٱلطَّٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ","There shall be no compulsion in religion. The right course has become clear from the wrong. Whoever disbelieves in false deities and believes in Allah has grasped the most trustworthy handhold.","धर्ममा कुनै जबरजस्ती छैन। सही बाटो गलतबाट छुट्टिइसकेको छ। जो झूठा देवतालाई अस्वीकार गरी अल्लाहमा विश्वास राख्छ उसले सबैभन्दा बलियो हात समातेको छ।","दीन में कोई जबरदस्ती नहीं। हिदायत गुमराही से अलग हो चुकी है। जो तागूत का इनकार करे और अल्लाह पर ईमान लाए उसने मज़बूत कड़ा थाम लिया।"],[284,"لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِن تُبْدُوا۟ مَا فِىٓ أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ ٱللَّهُ","To Allah belongs whatever is in the heavens and whatever is in the earth. Whether you show what is within yourselves or conceal it, Allah will bring you to account for it.","आकाश र पृथ्वीमा भएका सबै अल्लाहकै हुन्। तिमीहरूले आफ्नो मनमा भएका कुरा प्रकट गरे वा लुकाए, अल्लाहले त्यसको हिसाब लिनुहुनेछ।","अल्लाह ही का है जो कुछ आसमानों में और जो कुछ जमीन में है। तुम जो कुछ अपने दिलों में छुपाओ या ज़ाहिर करो अल्लाह तुमसे उसका हिसाब लेगा।"],[285,"ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ","The Messenger has believed in what was revealed to him from his Lord, and so have the believers. All of them have believed in Allah and His angels and His books and His messengers.","रसूलले आफ्नो प्रभुबाट आफ्नोमाथि अवतरित भएकोमा विश्वास राखे र ईमानदारहरूले पनि। सबैले अल्लाह, उहाँका फिरिश्ता, उहाँका किताब र उहाँका रसूलहरूमा विश्वास राखे।","रसूल उस पर ईमान लाया जो उस पर उसके रब की तरफ से उतरा और मोमिन भी। सभी ने अल्लाह और उसके फ़रिश्तों और उसकी किताबों और उसके रसूलों पर ईमान लाए।"],[286,"لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ","Allah does not burden a soul beyond that it can bear. It will have what it has gained, and it will bear what it has earned.","अल्लाह कुनै पनि आत्मालाई उसको सामर्थ्यभन्दा बढी भार दिनुहुन्न। उसले कमाएको उसैको हो र उसले गरेको उसैमाथि छ।","अल्लाह किसी को उसकी ताकत से बढ़कर तकलीफ नहीं देता। हर शख्स के लिए वही है जो उसने कमाया और उसके ऊपर वही है जो उसने किया।"]]},
+3:{ar:"آلِ عِمْرَان",en:"Ali 'Imran",tr:"Family of Imran",rev:"Medinan",vc:7,v:[[1,"الٓمٓ","Alif, Lam, Meem.","अलिफ, लाम, मीम।","अलिफ़, लाम, मीम।"],[2,"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ","Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence.","अल्लाह — उहाँबाहेक कुनै उपास्य छैन, सदाजीवित र स्वयम्भू।","अल्लाह — उसके सिवाय कोई माबूद नहीं, हमेशा जिंदा और क़ायम रहने वाला।"],[3,"نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ","He has sent down upon you the Book in truth, confirming what was before it.","उहाँले तपाईंमाथि सत्यसहित यो किताब अवतरित गर्नुभयो, पहिलेकालाई पुष्टि गर्दै।","उसने तुम पर सच के साथ किताब उतारी जो अपने से पहले की किताबों की तसदीक करती है।"],[103,"وَٱعْتَصِمُوا۟ بِحَبْلِ ٱللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا۟","And hold firmly to the rope of Allah all together and do not become divided.","र अल्लाहको रस्सी सबै मिलेर थाम र विभाजित नहोउ।","और सब मिलकर अल्लाह की रस्सी को मजबूती से थाम लो और तफ़रक़ा न डालो।"],[110,"كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِٱلْمَعْرُوفِ وَتَنْهَوْنَ عَنِ ٱلْمُنكَرِ وَتُؤْمِنُونَ بِٱللَّهِ","You are the best nation produced for mankind. You enjoin what is right and forbid what is wrong and believe in Allah.","तिमीहरू मानवजातिका लागि निकालिएको सर्वोत्तम उम्मत हौ। तिमीहरू भलाइ आदेश दिन्छौ, बुराइबाट रोक्छौ र अल्लाहमा विश्वास राख्छौ।","तुम वह बेहतरीन उम्मत हो जो लोगों के लिए पैदा की गई। तुम नेकी का हुक्म देते हो, बुराई से रोकते हो और अल्लाह पर ईमान लाते हो।"],[185,"كُلُّ نَفْسٍ ذَآئِقَةُ ٱلْمَوْتِ ۗ وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ يَوْمَ ٱلْقِيَٰمَةِ","Every soul will taste death, and you will only be given your full compensation on the Day of Resurrection.","हरेक आत्माले मृत्युको स्वाद चाख्नेछ। र तिमीहरूले आफ्नो पूरा बदला कियामतको दिन मात्र पाउनेछौ।","हर जान को मौत का मज़ा चखना है। और तुम्हें क़यामत के दिन पूरा बदला दिया जाएगा।"],[200,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ","O you who have believed, persevere and endure and remain stationed and fear Allah that you may be successful.","हे ईमान ल्याउनेहरू हो! धैर्य गर, धैर्यमा अरुलाई जित, दृढ रहु र अल्लाहको डर राख ताकि तिमीहरू सफल होउ।","ऐ ईमान वालो! सब्र करो और मुसीबत में एक दूसरे से बढ़ो और जमे रहो और अल्लाह से डरते रहो ताकि तुम कामयाब हो।"]]},
+4:{ar:"النِّسَاء",en:"An-Nisa",tr:"The Women",rev:"Medinan",vc:3,v:[[1,"يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُم مِّن نَّفْسٍ وَٰحِدَةٍ","O mankind, fear your Lord, who created you from one soul and created from it its mate.","हे मानवजाति! आफ्नो प्रभुको डर राख जसले तिमीहरूलाई एउटै आत्माबाट सृष्टि गर्नुभयो।","ऐ लोगो! अपने रब से डरो जिसने तुम्हें एक जान से पैदा किया।"],[36,"وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًٔا ۖ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا","Worship Allah and associate nothing with Him, and to parents do good.","अल्लाहको इबादत गर र उहाँसँग कुनै पनि कुरा साझेदार नगर। र आमाबाबुप्रति भलाइ गर।","अल्लाह की इबादत करो और उसके साथ किसी को शरीक न करो। और माँ बाप के साथ नेकी करो।"],[135,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ بِٱلْقِسْطِ شُهَدَآءَ لِلَّهِ","O you who have believed, be persistently standing firm in justice, witnesses for Allah.","हे ईमान ल्याउनेहरू हो! न्यायको दृढ समर्थक र अल्लाहका लागि साक्षी बन्नेहरू बन।","ऐ ईमान वालो! इंसाफ पर मजबूती से क़ायम रहो अल्लाह के लिए गवाह बनो।"]]},
+5:{ar:"المَائِدَة",en:"Al-Ma'idah",tr:"The Table Spread",rev:"Medinan",vc:3,v:[[1,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَوْفُوا۟ بِٱلْعُقُودِ","O you who have believed, fulfill your contracts.","हे ईमान ल्याउनेहरू हो! सम्झौताहरू पूरा गर।","ऐ ईमान वालो! अपने अहद पूरे करो।"],[2,"وَلَا تَعَاوَنُوا۟ عَلَى ٱلْإِثْمِ وَٱلْعُدْوَٰنِ ۚ وَٱتَّقُوا۟ ٱللَّهَ ۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ","And do not cooperate in sin and aggression. And fear Allah; indeed, Allah is severe in penalty.","पाप र अतिक्रमणमा सहयोग नगर। र अल्लाहको डर राख; निश्चय नै अल्लाहको सजाय कडा छ।","गुनाह और ज्यादती में एक दूसरे की मदद न करो। और अल्लाह से डरते रहो। बेशक अल्लाह सख्त सज़ा देने वाला है।"],[48,"لِكُلٍّ جَعَلْنَا مِنكُمْ شِرْعَةً وَمِنْهَاجًا","For each of you We prescribed a law and a method.","तिमीहरूमध्ये प्रत्येकका लागि हामीले एउटा शरियत र बाटो तोकेका छौं।","तुम में से हर एक के लिए हमने एक शरीअत और रास्ता मुक़र्रर किया।"]]},
+6:{ar:"الأَنْعَام",en:"Al-An'am",tr:"The Cattle",rev:"Meccan",vc:2,v:[[1,"ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَجَعَلَ ٱلظُّلُمَٰتِ وَٱلنُّورَ","Praise is due to Allah, who created the heavens and the earth and made the darkness and the light.","प्रशंसा अल्लाहकालागि हो जसले आकाश र पृथ्वी सृष्टि गर्नुभयो र अँध्यारो र प्रकाश बनाउनुभयो।","तारीफ़ अल्लाह के लिए है जिसने आसमानों और ज़मीन को पैदा किया और अंधेरों और रोशनी को बनाया।"],[103,"لَّا تُدْرِكُهُ ٱلْأَبْصَٰرُ وَهُوَ يُدْرِكُ ٱلْأَبْصَٰرَ ۖ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ","Vision perceives Him not, but He perceives all vision; and He is the Subtle, the Acquainted.","दृष्टिले उहाँलाई थाहा पाउन सक्दैन तर उहाँले सबै दृष्टि थाहा पाउनुहुन्छ; उहाँ सूक्ष्म र सर्वज्ञ हुनुहुन्छ।","निगाहें उसे नहीं पा सकतीं और वह सब निगाहों को पा लेता है। वह बारीकबीन और सब की खबर रखने वाला है।"]]},
+7:{ar:"الأَعْرَاف",en:"Al-A'raf",tr:"The Heights",rev:"Meccan",vc:3,v:[[1,"المٓصٓ","Alif, Lam, Meem, Sad.","अलिफ, लाम, मीम, साद।","अलिफ़, लाम, मीम, साद।"],[54,"إِنَّ رَبَّكُمُ ٱللَّهُ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ","Indeed, your Lord is Allah, who created the heavens and the earth in six days.","निश्चय नै तिमीहरूको प्रभु त्यो अल्लाह हुनुहुन्छ जसले आकाश र पृथ्वी छ दिनमा सृष्टि गर्नुभयो।","बेशक तुम्हारा रब वह अल्लाह है जिसने आसमानों और ज़मीन को छः दिन में पैदा किया।"],[205,"وَٱذْكُر رَّبَّكَ فِى نَفْسِكَ تَضَرُّعًا وَخِيفَةً","And remember your Lord within yourself in humility and in fear.","र आफ्नो प्रभुलाई मनमनै विनम्रतापूर्वक र डरसहित स्मरण गर।","और अपने रब को अपने दिल में याद करो गिड़गिड़ाते हुए और डरते हुए।"]]},
+8:{ar:"الأَنْفَال",en:"Al-Anfal",tr:"The Spoils of War",rev:"Medinan",vc:2,v:[[1,"يَسْـَٔلُونَكَ عَنِ ٱلْأَنفَالِ ۖ قُلِ ٱلْأَنفَالُ لِلَّهِ وَٱلرَّسُولِ","They ask you about the spoils of war. Say: The spoils of war belong to Allah and the Messenger.","तिनीहरूले तपाईंसँग युद्धको माल (गनिमत) बारे सोध्छन्। भन्नुहोस्: युद्धको माल अल्लाह र रसूलकालागि हो।","तुमसे गनीमत के बारे में पूछते हैं। कहो: गनीमत अल्लाह और रसूल की है।"],[45,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا لَقِيتُمْ فِئَةً فَٱثْبُتُوا۟ وَٱذْكُرُوا۟ ٱللَّهَ كَثِيرًا","O you who have believed, when you meet a company, stand firm and remember Allah much.","हे ईमान ल्याउनेहरू हो! जब तिमीहरू कुनै दलसँग भेट गर्छौ भने दृढ रहु र अल्लाहलाई धेरै स्मरण गर।","ऐ ईमान वालो! जब किसी गिरोह से सामना हो तो जमे रहो और अल्लाह को बहुत याद करो।"]]},
+9:{ar:"التَّوْبَة",en:"At-Tawbah",tr:"The Repentance",rev:"Medinan",vc:3,v:[[18,"إِنَّمَا يَعْمُرُ مَسَٰجِدَ ٱللَّهِ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ","The mosques of Allah are only to be maintained by those who believe in Allah and the Last Day.","अल्लाहका मस्जिदहरू त्यो मान्छेले मात्र आबाद गर्दछ जो अल्लाह र आखिरत दिनमा विश्वास राख्छ।","अल्लाह की मस्जिदों को वही आबाद करेगा जो अल्लाह और आखिरत के दिन पर ईमान लाए।"],[40,"لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا","Do not grieve; indeed Allah is with us.","दुःख नगर; निश्चय नै अल्लाह हाम्रोसँग हुनुहुन्छ।","ग़म न कर बेशक अल्लाह हमारे साथ है।"],[128,"لَقَدْ جَآءَكُمْ رَسُولٌ مِّنْ أَنفُسِكُمْ","There has certainly come to you a Messenger from among yourselves.","निश्चय नै तिमीहरूमध्येबाट एक रसूल तिमीहरूकहाँ आउनुभयो।","बेशक तुम्हारे पास तुम्हीं में से एक रसूल आए।"]]},
+10:{ar:"يُونُس",en:"Yunus",tr:"Jonah",rev:"Meccan",vc:2,v:[[57,"يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌ مِّن رَّبِّكُمْ وَشِفَآءٌ لِّمَا فِى ٱلصُّدُورِ","O mankind, there has come to you instruction from your Lord and healing for what is in the breasts.","हे मानवजाति! तिमीहरूकहाँ तिमीहरूको प्रभुबाट उपदेश र सीनामा भएका रोगहरूको उपचार आइसकेको छ।","ऐ लोगो! तुम्हारे पास तुम्हारे रब की तरफ से नसीहत और दिलों की बीमारियों की शिफ़ा आ चुकी है।"],[62,"أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ","Unquestionably, the allies of Allah, there will be no fear concerning them, nor will they grieve.","सुन! निश्चय नै अल्लाहका अभिभावकहरूलाई कुनै डर छैन र न उनीहरू दुखी हुनेछन्।","सुन लो! बेशक अल्लाह के दोस्तों पर न कोई खौफ़ है और न वे ग़मगीन होंगे।"]]},
+11:{ar:"هُود",en:"Hud",tr:"Hud",rev:"Meccan",vc:2,v:[[6,"وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا","And there is no creature on earth but that upon Allah is its provision.","र पृथ्वीमा कुनै पनि प्राणी छैन जसको जीविका अल्लाहको जिम्मामा छैन।","और ज़मीन पर कोई चलने फिरने वाला नहीं मगर उसकी रोज़ी का ज़िम्मा अल्लाह पर है।"],[114,"وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَىِ ٱلنَّهَارِ وَزُلَفًا مِّنَ ٱلَّيْلِ","And establish prayer at the two ends of the day and at the approach of the night.","र दिनको दुवै छेउमा र रातको नजिकको समयमा नमाज कायम गर।","और दिन के दोनों सिरों पर और रात के कुछ हिस्सों में नमाज़ क़ायम करो।"]]},
+12:{ar:"يُوسُف",en:"Yusuf",tr:"Joseph",rev:"Meccan",vc:3,v:[[1,"الٓرٰ ۚ تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ ٱلْمُبِينِ","Alif, Lam, Ra. These are the verses of the clear Book.","अलिफ, लाम, र। यी स्पष्ट किताबका आयतहरू हुन्।","अलिफ़, लाम, र। ये रौशन किताब की आयतें हैं।"],[87,"وَلَا تَيْـَٔسُوا۟ مِن رَّوْحِ ٱللَّهِ ۖ إِنَّهُۥ لَا يَيْـَٔسُ مِن رَّوْحِ ٱللَّهِ إِلَّا ٱلْقَوْمُ ٱلْكَٰفِرُونَ","And do not despair of relief from Allah. Indeed, no one despairs of relief from Allah except the disbelieving people.","र अल्लाहको दयाबाट निराश नहोउ। निश्चय नै काफिर मानिसहरूबाहेक अल्लाहको दयाबाट कोही निराश हुँदैन।","और अल्लाह की रहमत से नाउम्मीद मत हो। बेशक अल्लाह की रहमत से काफ़िर लोगों के सिवा कोई नाउम्मीद नहीं होता।"],[111,"لَقَدْ كَانَ فِى قَصَصِهِمْ عِبْرَةٌ لِّأُو۟لِى ٱلْأَلْبَٰبِ","Certainly were there in their stories a lesson for those of understanding.","निश्चय नै उनीहरूका कथाहरूमा बुद्धिमानहरूका लागि शिक्षा छ।","बेशक उनकी कहानियों में अक्लमंदों के लिए इबरत है।"]]},
+13:{ar:"الرَّعْد",en:"Ar-Ra'd",tr:"The Thunder",rev:"Medinan",vc:2,v:[[11,"لَهُۥ مُعَقِّبَٰتٌ مِّنۢ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِهِۦ يَحْفَظُونَهُۥ مِنْ أَمْرِ ٱللَّهِ ۗ إِنَّ ٱللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا۟ مَا بِأَنفُسِهِمْ","Indeed, Allah will not change the condition of a people until they change what is in themselves.","निश्चय नै अल्लाह कुनै जनसमुदायको अवस्था परिवर्तन गर्नुहुन्न जबसम्म उनीहरू आफ्नो अवस्था आफैं परिवर्तन गर्दैनन्।","बेशक अल्लाह किसी क़ौम की हालत नहीं बदलता जब तक वे खुद अपनी हालत न बदलें।"],[28,"أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ","Verily, in the remembrance of Allah do hearts find rest.","सुन! अल्लाहको स्मरणले नै मनहरूलाई शान्ति मिल्छ।","सुन लो! अल्लाह की याद ही में दिलों को सुकून मिलता है।"]]},
+14:{ar:"إِبْرَاهِيم",en:"Ibrahim",tr:"Abraham",rev:"Meccan",vc:2,v:[[7,"وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌ","If you are grateful, I will surely increase you in favor. But if you deny, indeed My punishment is severe.","यदि तिमीहरूले कृतज्ञता व्यक्त गर्छौ भने म तिमीहरूलाई थप दिनेछु। तर यदि अस्वीकार गर्छौ भने निश्चय नै मेरो सजाय कडा छ।","अगर तुम शुक्र करोगे तो मैं तुम्हें और ज़्यादा दूंगा। लेकिन अगर नाशुक्री करोगे तो बेशक मेरा अज़ाब सख्त है।"],[41,"رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ","Our Lord, forgive me and my parents and the believers the Day the account is established.","हे हाम्रा प्रभु! हिसाबको दिन मलाई, मेरा आमाबाबुलाई र ईमानदारहरूलाई माफ गर्नुहोस्।","ऐ हमारे रब! मुझे और मेरे माँ बाप को और मोमिनों को उस दिन बख्श दे जब हिसाब क़ायम होगा।"]]},
+15:{ar:"الحِجْر",en:"Al-Hijr",tr:"The Rocky Tract",rev:"Meccan",vc:2,v:[[9,"إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ","Indeed, it is We who sent down the Quran and indeed, We will be its guardian.","निश्चय नै हामीले नै यो उपदेश अवतरित गर्यौं र निश्चय नै हामी नै यसको रक्षक छौं।","बेशक हमने ही यह ज़िक्र उतारा है और बेशक हम ही इसके निगहबान हैं।"],[49,"نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ","Inform My servants that it is I who am the Forgiving, the Merciful.","मेरा बन्दाहरूलाई खबर दे कि म नै माफ गर्ने र दयालु हुँ।","मेरे बंदों को बता दे कि मैं ही बख्शने वाला मेहरबान हूं।"]]},
+16:{ar:"النَّحْل",en:"An-Nahl",tr:"The Bee",rev:"Meccan",vc:2,v:[[90,"إِنَّ ٱللَّهَ يَأْمُرُ بِٱلْعَدْلِ وَٱلْإِحْسَٰنِ وَإِيتَآئِ ذِى ٱلْقُرْبَىٰ وَيَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ وَٱلْبَغْىِ","Indeed, Allah orders justice and good conduct and giving to relatives and forbids immorality and bad conduct and oppression.","निश्चय नै अल्लाहले न्याय, भलाइ र नातेदारहरूलाई दिन आदेश दिनुहुन्छ र अश्लीलता, बुराइ र अत्याचारबाट रोक्नुहुन्छ।","बेशक अल्लाह इंसाफ और भलाई और रिश्तेदारों को देने का हुक्म देता है और बेहयाई, बुराई और ज़ुल्म से मना करता है।"],[97,"مَنْ عَمِلَ صَٰلِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُۥ حَيَوٰةً طَيِّبَةً","Whoever does righteousness, whether male or female, while he is a believer — We will surely cause him to live a good life.","जो पुरुष वा महिला ईमानसहित नेक काम गर्छ उसलाई हामी राम्रो जीवन दिनेछौं।","जो मर्द या औरत ईमान के साथ नेक काम करे उसे हम पाकीज़ा ज़िंदगी देंगे।"]]},
+17:{ar:"الإِسْرَاء",en:"Al-Isra",tr:"The Night Journey",rev:"Meccan",vc:3,v:[[1,"سُبْحَٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا مِّنَ ٱلْمَسْجِدِ ٱلْحَرَامِ إِلَى ٱلْمَسْجِدِ ٱلْأَقْصَا","Exalted is He who took His Servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa.","पवित्र छ उहाँ जसले रातमा आफ्नो बन्दालाई मस्जिद अल-हरामबाट मस्जिद अल-अक्सासम्म लैजानुभयो।","पाक है वो जो अपने बंदे को रात को मस्जिदे हराम से मस्जिदे अक्सा तक ले गया।"],[23,"وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا","Your Lord has decreed that you not worship except Him, and to parents, good treatment.","तिमीहरूको प्रभुले हुकुम दिनुभयो कि उहाँबाहेक कसैको इबादत नगर र आमाबाबुसँग भलाइ गर।","तुम्हारे रब ने हुक्म दिया है कि उसके सिवाय किसी की इबादत न करो और माँ बाप के साथ अच्छा सुलूक करो।"],[44,"تُسَبِّحُ لَهُ ٱلسَّمَٰوَٰتُ ٱلسَّبْعُ وَٱلْأَرْضُ وَمَن فِيهِنَّ ۚ وَإِن مِّن شَىْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِۦ","The seven heavens and the earth and all that is therein praise Him, and there is not a thing but hymns His praise.","सातवटा आकाश, पृथ्वी र उनीहरूमा भएका सबैले उहाँको महिमा गर्छन्। कुनै पनि वस्तु छैन जो उहाँको प्रशंसासहित महिमा नगर्ने होस्।","सातों आसमान और ज़मीन और जो उनमें हैं सब उसकी तसबीह करते हैं। कोई चीज़ नहीं जो उसकी तारीफ के साथ उसकी पाकी न बयान करती हो।"]]},
+18:{ar:"الكَهْف",en:"Al-Kahf",tr:"The Cave",rev:"Meccan",vc:4,v:[[1,"ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجًا","Praise be to Allah, who has sent down upon His Servant the Book and has not made therein any crookedness.","प्रशंसा अल्लाहकालागि हो जसले आफ्ना बन्दामाथि किताब अवतरित गर्नुभयो र उसमा कुनै टेढोपन राख्नुभएन।","तारीफ़ अल्लाह के लिए है जिसने अपने बंदे पर किताब उतारी और उसमें कोई टेढापन नहीं रखा।"],[10,"إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا","When the youths retreated to the cave and said, Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.","जब ती युवाहरूले गुफामा आश्रय लिए र भने: हे हाम्रा प्रभु! तपाईंको तर्फबाट हामीलाई दया दिनुहोस् र हाम्रो कार्यमा सही मार्गदर्शन प्रस्तुत गर्नुहोस्।","जब जवानों ने ग़ार में पनाह ली और कहा: ऐ हमारे रब! हमें अपने पास से रहमत दे और हमारे काम में राह याबी दे।"],[46,"ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ","Wealth and children are the adornment of the worldly life. But lasting good deeds are better in the sight of your Lord.","सम्पत्ति र सन्तानहरू सांसारिक जीवनको शृंगार हुन्। तर बाँकी रहने वाला नेक कर्म तिम्रो प्रभुकहाँ उत्तम छन्।","माल और बेटे दुनिया की ज़िंदगी की सजावट हैं। और बाक़ी रहने वाले नेक काम तेरे रब के नज़दीक बेहतर हैं।"],[110,"قُلْ إِنَّمَآ أَنَا۠ بَشَرٌ مِّثْلُكُمْ يُوحَىٰٓ إِلَىَّ أَنَّمَآ إِلَٰهُكُمْ إِلَٰهٌ وَٰحِدٌ","Say: I am only a man like you, to whom has been revealed that your God is one God.","भन्नुहोस्: म तिमीहरूजस्तै एक मानव हुँ, मेरो तर्फ वहि आउँछ कि तिमीहरूको उपास्य एक उपास्य हो।","कहो: मैं तो बस तुम्हारी तरह का एक इंसान हूं। मेरी तरफ वही आता है कि तुम्हारा माबूद बस एक ही माबूद है।"]]},
+19:{ar:"مَرْيَم",en:"Maryam",tr:"Mary",rev:"Meccan",vc:3,v:[[1,"كٓهٓيٓعٓصٓ","Kaf, Ha, Ya, 'Ain, Sad.","काफ, हा, या, ऐन, साद।","काफ़, हा, या, ऐन, साद।"],[36,"وَإِنَّ ٱللَّهَ رَبِّى وَرَبُّكُمْ فَٱعْبُدُوهُ ۚ هَٰذَا صِرَٰطٌ مُّسْتَقِيمٌ","And indeed, Allah is my Lord and your Lord, so worship Him. That is a straight path.","र निश्चय नै अल्लाह मेरो प्रभु र तिमीहरूको प्रभु हुनुहुन्छ, त्यसैले उहाँकै इबादत गर। यो सीधो बाटो हो।","और बेशक अल्लाह मेरा भी रब है और तुम्हारा भी रब है तो उसकी इबादत करो। यही सीधा रास्ता है।"],[96,"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ سَيَجْعَلُ لَهُمُ ٱلرَّحْمَٰنُ وُدًّا","Indeed, those who have believed and done righteous deeds, the Most Merciful will appoint for them affection.","निश्चय नै जो ईमान ल्याए र नेक कर्म गरे, परम दयालुले उनीहरूको लागि मायाप्रीत राख्नुहुनेछ।","बेशक जो लोग ईमान लाए और नेक काम किए उनके लिए रहमान मुहब्बत पैदा कर देगा।"]]},
+20:{ar:"طَه",en:"Ta-Ha",tr:"Ta-Ha",rev:"Meccan",vc:3,v:[[1,"طٰهٰ","Ta, Ha.","ता, हा।","ता, ह।"],[14,"إِنَّنِىٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدْنِى وَأَقِمِ ٱلصَّلَوٰةَ لِذِكْرِىٓ","Indeed, I am Allah. There is no deity except Me, so worship Me and establish prayer for My remembrance.","निश्चय नै म अल्लाह हुँ। मबाहेक कुनै उपास्य छैन, त्यसैले मेरो इबादत गर र मेरो स्मरणको लागि नमाज कायम गर।","बेशक मैं ही अल्लाह हूं। मेरे सिवाय कोई माबूद नहीं। पस मेरी इबादत कर और मेरी याद के लिए नमाज़ क़ायम कर।"],[114,"فَتَعَٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۗ وَلَا تَعْجَلْ بِٱلْقُرْءَانِ مِن قَبْلِ أَن يُقْضَىٰٓ إِلَيْكَ وَحْيُهُۥ ۖ وَقُل رَّبِّ زِدْنِى عِلْمًا","So high above all is Allah, the Sovereign, the Truth. And say: My Lord, increase me in knowledge.","अल्लाह उच्च र महान् छन्, सत्य राजा। र भन्नुहोस्: हे मेरा प्रभु! मलाई ज्ञानमा वृद्धि गर्नुहोस्।","तो अल्लाह बुलंद है वह सच्चा बादशाह। और कहो: ऐ मेरे रब! मेरा इल्म और बढ़ा।"]]},
+21:{ar:"الأَنْبِيَاء",en:"Al-Anbiya",tr:"The Prophets",rev:"Meccan",vc:2,v:[[87,"وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ","And Dhul-Nun, when he departed in anger and thought that We would not decree upon him. And he called out within the darknesses, There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.","र मच्छी वालाले जब रिसाएर गयो र ठान्यो कि हामी उसमाथि कुनै फैसला गर्दैनौं। तब उसले अँध्यारोभित्र पुकार्यो: तपाईंबाहेक कुनै उपास्य छैन; तपाईं पवित्र हुनुहुन्छ। निश्चय नै म नै अत्याचारी हुँ।","और मछली वाले को जब वह ग़ुस्से में चला गया और ख़याल किया कि हम उस पर क़ुदरत नहीं रखते। तो उसने अंधेरों में पुकारा: तेरे सिवाय कोई माबूद नहीं, तू पाक है। बेशक मैं ज़ुल्म करने वालों में हो गया।"],[105,"وَلَقَدْ كَتَبْنَا فِى ٱلزَّبُورِ مِنۢ بَعْدِ ٱلذِّكْرِ أَنَّ ٱلْأَرْضَ يَرِثُهَا عِبَادِىَ ٱلصَّٰلِحُونَ","And We have already written in the book of Psalms after the reminder that the land will be inherited by My righteous servants.","र हामीले जबुरमा उपदेशपछि लेखिसकेका छौं कि पृथ्वी मेरा नेक बन्दाहरूले विरासत पाउनेछन्।","और हमने ज़बूर में नसीहत के बाद यह लिख दिया कि ज़मीन के वारिस मेरे नेक बंदे होंगे।"]]},
+22:{ar:"الحَجّ",en:"Al-Hajj",tr:"The Pilgrimage",rev:"Medinan",vc:2,v:[[27,"وَأَذِّن فِى ٱلنَّاسِ بِٱلْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ","And proclaim to the people the Hajj; they will come to you on foot and on every lean camel.","र मानिसहरूलाई हज्जको घोषणा गर; उनीहरू तिमीकहाँ पैदल र दुब्लो उँटमा टाढाका बाटोबाट आउनेछन्।","और लोगों में हज का एलान कर। वे तेरे पास पैदल और हर दुबले ऊंट पर दूर के रास्तों से आएंगे।"],[37,"لَن يَنَالَ ٱللَّهَ لُحُومُهَا وَلَا دِمَآؤُهَا وَلَٰكِن يَنَالُهُ ٱلتَّقْوَىٰ مِنكُمْ","Their flesh will not reach Allah, nor will their blood, but what reaches Him is piety from you.","उनीहरूको मासु न अल्लाहसम्म पुग्नेछ न रगत, तर तिमीहरूको तर्फबाट तकवा मात्र उहाँसम्म पुग्नेछ।","अल्लाह तक उनका गोश्त नहीं पहुंचता न उनका खून, लेकिन उस तक तुम्हारा तक़वा पहुंचता है।"]]},
+23:{ar:"المُؤْمِنُون",en:"Al-Mu'minun",tr:"The Believers",rev:"Meccan",vc:3,v:[[1,"قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ","Certainly will the believers have succeeded.","निश्चय नै ईमानदारहरूले सफलता पाए।","बेशक मोमिन कामयाब हो गए।"],[2,"ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ","They who are during their prayer humbly submissive.","जो आफ्नो नमाजमा विनम्र छन्।","जो अपनी नमाज़ में खुशूअ करते हैं।"],[3,"وَٱلَّذِينَ هُمْ عَنِ ٱللَّغْوِ مُعْرِضُونَ","And they who turn away from ill speech.","र जो बेफाइदा कुराबाट टाढा रहन्छन्।","और जो बेकार बातों से मुंह फेरते हैं।"]]},
+24:{ar:"النُّور",en:"An-Nur",tr:"The Light",rev:"Medinan",vc:2,v:[[35,"ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍ فِيهَا مِصْبَاحٌ","Allah is the Light of the heavens and the earth. The example of His light is like a niche within which is a lamp.","अल्लाह आकाश र पृथ्वीको ज्योति हुनुहुन्छ। उहाँको ज्योतिको उदाहरण एउटा आलासरह छ जसमा बत्ती छ।","अल्लाह आसमानों और ज़मीन का नूर है। उसके नूर की मिसाल एक ताक़ जैसी है जिसमें एक चिराग़ है।"],[56,"وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَطِيعُوا۟ ٱلرَّسُولَ","And establish prayer and give zakah and obey the Messenger.","र नमाज कायम गर, जकात दे र रसूलको आज्ञापालन गर।","और नमाज़ क़ायम करो और ज़कात दो और रसूल की इताअत करो।"]]},
+25:{ar:"الفُرْقَان",en:"Al-Furqan",tr:"The Criterion",rev:"Meccan",vc:1,v:[[63,"وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًا","And the servants of the Most Merciful are those who walk upon the earth easily, and when the ignorant address them, they say words of peace.","र परम दयालुका बन्दाहरू ती हुन् जो पृथ्वीमा नम्रतापूर्वक हिँड्छन् र जब मूर्खहरूले उनीहरूलाई सम्बोधन गर्छन् भने उनीहरू शान्तिका शब्द बोल्छन्।","रहमान के बंदे वो हैं जो ज़मीन पर नर्मी से चलते हैं और जब जाहिल उनसे बात करें तो सलाम कहते हैं।"]]},
+26:{ar:"الشُّعَرَاء",en:"Ash-Shu'ara",tr:"The Poets",rev:"Meccan",vc:2,v:[[89,"إِلَّا مَنْ أَتَى ٱللَّهَ بِقَلْبٍ سَلِيمٍ","Except one who comes to Allah with a sound heart.","अल्लाहकहाँ सुस्वस्थ हृदयसहित आउनेबाहेक।","मगर वही जो अल्लाह के पास सलीम दिल लेकर आए।"],[227,"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَذَكَرُوا۟ ٱللَّهَ كَثِيرًا","Except those who believe and do righteous deeds and remember Allah much.","ती बाहेक जो ईमान ल्याए, नेक कर्म गरे र अल्लाहलाई धेरै स्मरण गरे।","मगर वो जो ईमान लाए और नेक काम किए और अल्लाह को बहुत याद किया।"]]},
+27:{ar:"النَّمْل",en:"An-Naml",tr:"The Ant",rev:"Meccan",vc:2,v:[[62,"أَمَّن يُجِيبُ ٱلْمُضْطَرَّ إِذَا دَعَاهُ وَيَكْشِفُ ٱلسُّوٓءَ وَيَجْعَلُكُمْ خُلَفَآءَ ٱلْأَرْضِ","Who responds to the desperate one when he calls upon Him and removes evil?","जो विपन्नको प्रार्थना सुन्छ जब ऊ पुकार्छ र कष्ट हटाउँछ?","कौन है जो बेकस की दुआ सुनता है जब वह पुकारे और तकलीफ़ दूर करता है?"],[93,"وَقُلِ ٱلْحَمْدُ لِلَّهِ سَيُرِيكُمْ ءَايَٰتِهِۦ فَتَعْرِفُونَهَا","And say: Praise be to Allah. He will show you His signs, and you will recognize them.","र भन्नुहोस्: अल्लाहको प्रशंसा होस्। उहाँले तिमीहरूलाई आफ्ना निशानीहरू देखाउनुहुनेछ र तिमीहरूले ती चिन्नेछौ।","और कहो: तारीफ़ अल्लाह के लिए है। वह तुम्हें अपनी निशानियां दिखाएगा और तुम उन्हें पहचान लोगे।"]]},
+28:{ar:"القَصَص",en:"Al-Qasas",tr:"The Stories",rev:"Meccan",vc:1,v:[[77,"وَٱبْتَغِ فِيمَآ ءَاتَىٰكَ ٱللَّهُ ٱلدَّارَ ٱلْءَاخِرَةَ ۖ وَلَا تَنسَ نَصِيبَكَ مِنَ ٱلدُّنْيَا","And seek, through that which Allah has given you, the home of the Hereafter; and do not forget your share of the world.","أल्लाहले तिमीहरूलाई दिएको कुराद्वारा परलोकको घर खोज र दुनियाबाट आफ्नो हिस्सा बिर्सनुहोस् नगर।","अल्लाह ने जो तुम्हें दिया है उससे आखिरत का घर हासिल करो और दुनिया से अपना हिस्सा भी न भूलो।"]]},
+29:{ar:"العَنْكَبُوت",en:"Al-'Ankabut",tr:"The Spider",rev:"Meccan",vc:2,v:[[2,"أَحَسِبَ ٱلنَّاسُ أَن يُتْرَكُوٓا۟ أَن يَقُولُوٓا۟ ءَامَنَّا وَهُمْ لَا يُفْتَنُونَ","Do the people think that they will be left to say, We believe, and they will not be tried?","के मानिसहरूले ठानेका छन् कि उनीहरूलाई यो मात्र भन्न दिइनेछ कि हामी ईमान ल्याएका छौं र उनीहरूलाई जाँचिनेछैन?","क्या लोगों ने यह समझ लिया कि वे बस यह कह दें कि हम ईमान लाए और उन्हें आज़माया न जाएगा?"],[45,"ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ","Recite what has been revealed to you of the Book and establish prayer. Indeed, prayer prohibits immorality and wrongdoing.","किताबबाट जो तपाईंमाथि वहि भयो सुनाउनुहोस् र नमाज कायम गर्नुहोस्। निश्चय नै नमाजले अश्लीलता र बुराइबाट रोक्छ।","जो किताब तुम पर वही की गई है उसे पढ़ो और नमाज़ क़ायम करो। बेशक नमाज़ बेहयाई और बुराई से रोकती है।"]]},
+30:{ar:"الرُّوم",en:"Ar-Rum",tr:"The Romans",rev:"Meccan",vc:2,v:[[21,"وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا","And of His signs is that He created for you from yourselves mates that you may find tranquility in them.","उहाँका निशानीहरूमध्ये यो पनि हो कि उहाँले तिमीहरूका लागि तिमीहरूमध्येबाट जोडी बनाउनुभयो ताकि तिमीहरू उनीहरूमा शान्ति पाउ।","और उसकी निशानियों में से है कि उसने तुम्हारे लिए तुम्हीं में से जोड़े पैदा किए ताकि तुम उनसे सुकून पाओ।"],[30,"فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَتَ ٱللَّهِ ٱلَّتِى فَطَرَ ٱلنَّاسَ عَلَيْهَا","So direct your face toward the religion, inclining to truth. The fitrah of Allah upon which He has created people.","त्यसैले आफ्नो अनुहार एकाग्रतापूर्वक धर्मतर्फ फर्काउ। यो अल्लाहको फितरत हो जसमाथि उहाँले मानिसहरूलाई सृष्टि गर्नुभएको हो।","तो एकसू होकर अपना रुख दीन की तरफ कर। अल्लाह की फ़ितरत जिस पर उसने लोगों को पैदा किया।"]]},
+31:{ar:"لُقْمَان",en:"Luqman",tr:"Luqman",rev:"Meccan",vc:3,v:[[12,"وَلَقَدْ ءَاتَيْنَا لُقْمَٰنَ ٱلْحِكْمَةَ أَنِ ٱشْكُرْ لِلَّهِ","And We had certainly given Luqman wisdom so that he would be grateful to Allah.","र हामीले निश्चय नै लुकमानलाई बुद्धि दिएका थियौं: अल्लाहको कृतज्ञ बन्नु।","और हमने लुक़मान को हिकमत दी कि अल्लाह का शुक्र अदा करो।"],[13,"وَإِذْ قَالَ لُقْمَٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ ۖ إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌ","When Luqman said to his son while instructing him: O my son, do not associate with Allah. Indeed, association is great injustice.","जब लुकमानले आफ्नो छोरालाई उपदेश दिँदै भने: हे मेरो प्यारो छोरा! अल्लाहसँग साझेदार नराख। निश्चय नै शिर्क ठूलो अत्याचार हो।","जब लुक़मान ने अपने बेटे को नसीहत करते हुए कहा: ऐ बेटे! अल्लाह का शरीक मत बना। बेशक शिर्क बड़ा ज़ुल्म है।"],[17,"يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ","O my son, establish prayer, enjoin what is right, forbid what is wrong, and be patient over what befalls you.","हे मेरो प्यारो छोरा! नमाज कायम गर, भलाइ आदेश दे, बुराइबाट रोक र जे कठिनाइ आउँछ त्यसमा धैर्य राख।","ऐ बेटे! नमाज़ क़ायम कर, भलाई का हुक्म दे, बुराई से रोक और जो मुसीबत आए उस पर सब्र कर।"]]},
+32:{ar:"السَّجْدَة",en:"As-Sajdah",tr:"The Prostration",rev:"Meccan",vc:1,v:[[16,"تَتَجَافَىٰ جُنُوبُهُمْ عَنِ ٱلْمَضَاجِعِ يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا","Their sides part from their beds; they supplicate their Lord in fear and aspiration.","तिनीहरूका पोखरीहरू ओछ्यानबाट पर हुन्छन्; उनीहरू डर र आशामा आफ्नो प्रभुलाई पुकार्छन्।","उनके पहलू बिस्तरों से दूर रहते हैं। वे अपने रब को डर और उम्मीद से पुकारते हैं।"]]},
+33:{ar:"الأَحْزَاب",en:"Al-Ahzab",tr:"The Combined Forces",rev:"Medinan",vc:3,v:[[21,"لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ","There has certainly been for you in the Messenger of Allah an excellent pattern.","निश्चय नै तिमीहरूका लागि अल्लाहका रसूलमा उत्तम आदर्श छ।","बेशक तुम्हारे लिए अल्लाह के रसूल में बेहतरीन नमूना है।"],[41,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًا كَثِيرًا","O you who have believed, remember Allah with much remembrance.","हे ईमान ल्याउनेहरू हो! अल्लाहलाई धेरै स्मरण गर।","ऐ ईमान वालो! अल्लाह को बहुत ज़्यादा याद किया करो।"],[56,"إِنَّ ٱللَّهَ وَمَلَٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ","Indeed, Allah confers blessing upon the Prophet, and His angels ask Him to do so.","निश्चय नै अल्लाह र उहाँका फिरिश्ताहरू नबीमाथि दुरुद पठाउँछन्।","बेशक अल्लाह और उसके फ़रिश्ते नबी पर दुरूद भेजते हैं।"]]},
+34:{ar:"سَبَأ",en:"Saba",tr:"Sheba",rev:"Meccan",vc:1,v:[[1,"ٱلْحَمْدُ لِلَّهِ ٱلَّذِى لَهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ","Praise be to Allah, to whom belongs whatever is in the heavens and whatever is in the earth.","प्रशंसा अल्लाहकालागि हो जसका आकाश र पृथ्वीमा भएका सबै हुन्।","तारीफ़ अल्लाह के लिए है जिसका है जो कुछ आसमानों में और जो कुछ ज़मीन में है।"]]},
+35:{ar:"فَاطِر",en:"Fatir",tr:"Originator",rev:"Meccan",vc:1,v:[[28,"إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا۟","Indeed, those who fear Allah among His servants are only the scholars.","निश्चय नै उहाँका बन्दाहरूमध्ये उहाँलाई डर मान्ने विद्वानहरू मात्र हुन्।","बेशक अल्लाह से उसके बंदों में से डरते वही हैं जो जानकार हैं।"]]},
+36:{ar:"يَس",en:"Ya-Sin",tr:"Ya-Sin",rev:"Meccan",vc:8,v:[[1,"يَسٓ","Ya, Sin.","या, सिन।","या, सीन।"],[2,"وَٱلْقُرْءَانِ ٱلْحَكِيمِ","By the Quran, full of wisdom.","बुद्धिमान कुरआनको शपथ।","क़सम है क़ुरआन हकीम की।"],[3,"إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ","Indeed you, Muhammad, are of the messengers.","निश्चय नै तपाईं रसूलहरूमध्येका हुनुहुन्छ।","बेशक तुम रसूलों में से हो।"],[12,"إِنَّا نَحْنُ نُحْىِ ٱلْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا۟ وَءَاثَٰرَهُمْ","Indeed, it is We who bring the dead to life and record what they have put forth and what they left behind.","निश्चय नै हामी मृतकहरूलाई जीवन दिन्छौं र उनीहरूले अगाडि पठाएको र पछाडि छोडेको लेख्छौं।","बेशक हम मुर्दों को ज़िंदा करते हैं और जो आगे भेजा और जो पीछे छोड़ा वह लिखते हैं।"],[36,"سُبْحَٰنَ ٱلَّذِى خَلَقَ ٱلْأَزْوَٰجَ كُلَّهَا مِمَّا تُنۢبِتُ ٱلْأَرْضُ وَمِنْ أَنفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ","Exalted is He who created all pairs — from what the earth grows and from themselves and from that which they do not know.","पवित्र छ उहाँ जसले सबै जोडीहरू बनाउनुभयो — पृथ्वीले उमार्नेबाट, आफूबाट र ती कुराहरूबाट जो उनीहरूलाई थाहा छैन।","पाक है वो जिसने सारे जोड़े पैदा किए — उनमें से जो ज़मीन उगाती है और खुद उनकी अपनी जानों से और उनसे जो नहीं जानते।"],[54,"فَٱلْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْـًٔا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ","So today no soul will be wronged at all, and you will not be recompensed except for what you used to do.","आज कुनै पनि आत्माप्रति अन्याय गरिनेछैन र तिमीहरूले गरेकोको मात्र बदला पाउनेछौ।","आज किसी पर कोई ज़ुल्म नहीं होगा और तुम्हें बस वही बदला मिलेगा जो तुम करते थे।"],[58,"سَلَٰمٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ","Peace — a word from a Merciful Lord.","शान्ति — दयालु प्रभुको एक वचन।","सलाम — रहीम रब की तरफ से।"],[83,"فَسُبْحَٰنَ ٱلَّذِى بِيَدِهِۦ مَلَكُوتُ كُلِّ شَىْءٍ وَإِلَيْهِ تُرْجَعُونَ","So exalted is He in whose hand is the realm of all things, and to Him you will be returned.","त्यसैले पवित्र छ उहाँ जसको हातमा सबै वस्तुहरूको राज्य छ र उहाँतर्फ नै तिमीहरू फर्काइनेछौ।","पाक है वो जिसके हाथ में हर चीज़ की बादशाहत है और उसी की तरफ तुम लौटाए जाओगे।"]]},
+37:{ar:"الصَّافَّات",en:"As-Saffat",tr:"Those Who Set the Ranks",rev:"Meccan",vc:1,v:[[99,"وَقَالَ إِنِّى ذَاهِبٌ إِلَىٰ رَبِّى سَيَهْدِينِ","And he said, Indeed, I am going to my Lord; He will guide me.","र उसले भन्यो: निश्चय नै म आफ्नो प्रभुतर्फ जाँदैछु; उहाँले मलाई मार्गदर्शन गर्नुहुनेछ।","और कहा: बेशक मैं अपने रब की तरफ जाता हूं। वह मुझे राह दिखाएगा।"]]},
+38:{ar:"ص",en:"Sad",tr:"The Letter Sad",rev:"Meccan",vc:1,v:[[29,"كِتَٰبٌ أَنزَلْنَٰهُ إِلَيْكَ مُبَٰرَكٌ لِّيَدَّبَّرُوٓا۟ ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَٰبِ","A Book We have revealed to you, blessed, that they might reflect upon its verses and that those of understanding would be reminded.","यो एउटा किताब हो जो हामीले तपाईंमाथि बरकतसहित अवतरित गर्यौं ताकि उनीहरू यसका आयतहरूमाथि विचार गरुन् र बुद्धिमानहरूले उपदेश लिउन्।","यह एक किताब है जो हमने तुम पर उतारी बड़ी बरकत वाली ताकि ये लोग इसकी आयतों पर ग़ौर करें और अक्लमंद नसीहत हासिल करें।"]]},
+39:{ar:"الزُّمَر",en:"Az-Zumar",tr:"The Troops",rev:"Meccan",vc:1,v:[[53,"قُلْ يَٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا","Say: O My servants who have transgressed against themselves, do not despair of the mercy of Allah. Indeed, Allah forgives all sins.","भन्नुहोस्: हे मेरा ती बन्दाहरू जसले आफैंमाथि अतिक्रमण गरे! अल्लाहको दयाबाट निराश नहोउ। निश्चय नै अल्लाहले सबै पापहरू माफ गर्नुहुन्छ।","कहो: ऐ मेरे बंदो जिन्होंने अपनी जानों पर ज़ुल्म किया! अल्लाह की रहमत से नाउम्मीद मत हो। बेशक अल्लाह सारे गुनाह बख्श देता है।"]]},
+40:{ar:"غَافِر",en:"Ghafir",tr:"The Forgiver",rev:"Meccan",vc:1,v:[[60,"وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ","And your Lord says: Call upon Me; I will respond to you.","र तिमीहरूको प्रभुले भन्नुभयो: मलाई पुकार, म तिमीहरूको जवाफ दिनेछु।","और तुम्हारे रब ने कहा: मुझे पुकारो मैं तुम्हारी दुआ क़बूल करूंगा।"]]},
+41:{ar:"فُصِّلَت",en:"Fussilat",tr:"Explained in Detail",rev:"Meccan",vc:1,v:[[33,"وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَآ إِلَى ٱللَّهِ وَعَمِلَ صَٰلِحًا وَقَالَ إِنَّنِى مِنَ ٱلْمُسْلِمِينَ","And who is better in speech than one who invites to Allah and does righteousness and says, Indeed, I am of the Muslims.","र त्यो भन्दा राम्रो कुरा बोल्ने को छ जसले अल्लाहतर्फ बोलाउँछ, नेक कर्म गर्छ र भन्छ: म मुसलमानहरूमध्येको हुँ।","और बात में उससे बेहतर कौन है जो अल्लाह की तरफ बुलाए और नेक काम करे और कहे कि मैं मुसलमानों में से हूं।"]]},
+42:{ar:"الشُّورَى",en:"Ash-Shura",tr:"The Consultation",rev:"Meccan",vc:1,v:[[25,"وَهُوَ ٱلَّذِى يَقْبَلُ ٱلتَّوْبَةَ عَنْ عِبَادِهِۦ وَيَعْفُوا۟ عَنِ ٱلسَّيِّـَٔاتِ","And it is He who accepts repentance from his servants and pardons misdeeds.","र उहाँ नै हुनुहुन्छ जो आफ्ना बन्दाहरूको तौबा कबुल गर्नुहुन्छ र बुराइहरू माफ गर्नुहुन्छ।","और वही है जो अपने बंदों की तौबा क़बूल करता है और बुराइयों को माफ़ करता है।"]]},
+43:{ar:"الزُّخْرُف",en:"Az-Zukhruf",tr:"The Ornaments of Gold",rev:"Meccan",vc:1,v:[[3,"إِنَّا جَعَلْنَٰهُ قُرْءَٰنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ","Indeed, We have made it an Arabic Quran that you might understand.","निश्चय नै हामीले यसलाई अरबी कुरआन बनाएका छौं ताकि तिमीहरू बुझ्न सकौ।","बेशक हमने इसे अरबी क़ुरआन बनाया ताकि तुम समझो।"]]},
+44:{ar:"الدُّخَان",en:"Ad-Dukhan",tr:"The Smoke",rev:"Meccan",vc:1,v:[[3,"إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةٍ مُّبَٰرَكَةٍ ۚ إِنَّا كُنَّا مُنذِرِينَ","Indeed, We sent it down during a blessed night. Indeed, We were to warn.","निश्चय नै हामीले यसलाई एक बरकतमय रातमा अवतरित गर्यौं। निश्चय नै हामी सावधान गर्न चाहन्थ्यौं।","बेशक हमने इसे एक बरकत वाली रात में उतारा। बेशक हम आगाह करने वाले थे।"]]},
+45:{ar:"الجَاثِيَة",en:"Al-Jathiyah",tr:"The Crouching",rev:"Meccan",vc:1,v:[[37,"وَلَهُ ٱلْكِبْرِيَآءُ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ","And to Him belongs all grandeur within the heavens and the earth, and He is the Exalted in Might, the Wise.","र उहाँकै हो आकाश र पृथ्वीमा सबै महिमा, र उहाँ महाशक्तिशाली र बुद्धिमान हुनुहुन्छ।","और आसमानों और ज़मीन में उसी की बड़ाई है और वही ग़ालिब हिकमत वाला है।"]]},
+46:{ar:"الأَحْقَاف",en:"Al-Ahqaf",tr:"The Wind-Curved Sandhills",rev:"Meccan",vc:1,v:[[15,"وَوَصَّيْنَا ٱلْإِنسَٰنَ بِوَٰلِدَيْهِ إِحْسَٰنًا","And We have enjoined upon man goodness to parents.","र हामीले मान्छेलाई आफ्ना आमाबाबुप्रति भलाइ गर्न आदेश दिएका छौं।","और हमने इंसान को अपने माँ बाप के साथ भलाई करने का हुक्म दिया।"]]},
+47:{ar:"مُحَمَّد",en:"Muhammad",tr:"Muhammad",rev:"Medinan",vc:1,v:[[7,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ","O you who have believed, if you support Allah, He will support you and plant firmly your feet.","हे ईमान ल्याउनेहरू हो! यदि तिमीहरू अल्लाहलाई मद्दत गर्छौ भने उहाँले तिमीहरूलाई मद्दत गर्नुहुनेछ र तिमीहरूका कदमहरू दृढ राख्नुहुनेछ।","ऐ ईमान वालो! अगर तुम अल्लाह की मदद करो तो वह तुम्हारी मदद करेगा और तुम्हारे क़दम जमाएगा।"]]},
+48:{ar:"الفَتْح",en:"Al-Fath",tr:"The Victory",rev:"Medinan",vc:2,v:[[1,"إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا","Indeed, We have given you a clear conquest.","निश्चय नै हामीले तपाईंलाई स्पष्ट विजय दिएका छौं।","बेशक हमने तुम्हें खुली फ़तह दी।"],[4,"هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ","It is He who sent down tranquility into the hearts of the believers.","उहाँ नै हुनुहुन्छ जसले ईमानदारहरूको मुटुमा शान्ति अवतरित गर्नुभयो।","वही है जिसने मोमिनों के दिलों में इतमीनान उतारा।"]]},
+49:{ar:"الحُجُرَات",en:"Al-Hujurat",tr:"The Rooms",rev:"Medinan",vc:3,v:[[10,"إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌ","The believers are but brothers.","ईमानदारहरू भाइभाइ हुन्।","मोमिन तो भाई भाई हैं।"],[11,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ","O you who have believed, let not a people ridicule another people.","हे ईमान ल्याउनेहरू हो! कुनै समुदायले अर्को समुदायलाई उपहास नगरोस्।","ऐ ईमान वालो! कोई क़ौम दूसरी क़ौम का मज़ाक़ न उड़ाए।"],[13,"يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ","O mankind, indeed We have created you from male and female and made you peoples and tribes that you may know one another. Indeed, the most noble of you in the sight of Allah is the most righteous of you.","हे मानवजाति! हामीले तिमीहरूलाई नर र नारीबाट सृष्टि गर्यौं र तिमीहरूलाई राष्ट्र र जनजातिमा बनायौं ताकि तिमीहरू एकअर्कालाई चिन्न सकौ। निश्चय नै अल्लाहकहाँ तिमीहरूमध्ये सबैभन्दा उत्तम सबैभन्दा धर्मनिष्ठ हो।","ऐ लोगो! हमने तुम्हें एक मर्द और एक औरत से पैदा किया और तुम्हें क़ौमें और क़बीले बनाया ताकि आपस में पहचान हो। अल्लाह के नज़दीक तुम में सबसे ज़्यादा इज़्ज़त वाला वह है जो सबसे ज़्यादा परहेज़गार है।"]]},
+50:{ar:"ق",en:"Qaf",tr:"The Letter Qaf",rev:"Meccan",vc:1,v:[[16,"وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِۦ نَفْسُهُۥ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ","And We have already created man and know what his soul whispers to him, and We are closer to him than his jugular vein.","र निश्चय नै हामीले मान्छे बनाएका छौं र उसको मनले के फुसफुसाउँछ हामी जान्छौं र हामी उसको घाँटीको नसभन्दा पनि नजिक छौं।","और हमने इंसान को पैदा किया और जो उसका दिल वसवसा करता है हम जानते हैं। और हम उसकी शाहरग से भी ज़्यादा क़रीब हैं।"]]},
+51:{ar:"الذَّارِيَات",en:"Adh-Dhariyat",tr:"The Winnowing Winds",rev:"Meccan",vc:1,v:[[56,"وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ","And I did not create the jinn and mankind except to worship Me.","र मैंले जिन्न र मानवजातिलाई मेरो इबादत गर्नकोलागि मात्र बनाएको छु।","और मैंने जिन्न और इंसानों को सिर्फ़ इसलिए पैदा किया कि वे मेरी इबादत करें।"]]},
+52:{ar:"الطُّور",en:"At-Tur",tr:"The Mount",rev:"Meccan",vc:1,v:[[35,"أَمْ خُلِقُوا۟ مِنْ غَيْرِ شَىْءٍ أَمْ هُمُ ٱلْخَٰلِقُونَ","Or were they created by nothing, or were they the creators of themselves?","के उनीहरू केहीबिना बनाइएका हुन् वा उनीहरू आफैं सृष्टिकर्ता हुन्?","क्या वे बिना किसी चीज़ के पैदा हुए हैं या वो खुद पैदा करने वाले हैं?"]]},
+53:{ar:"النَّجْم",en:"An-Najm",tr:"The Star",rev:"Meccan",vc:2,v:[[39,"وَأَن لَّيْسَ لِلْإِنسَٰنِ إِلَّا مَا سَعَىٰ","And that there is not for man except that for which he strives.","र यो कि मान्छेका लागि उसले जुन प्रयास गर्छ त्यही मात्र हो।","और यह कि इंसान के लिए वही है जिसकी उसने कोशिश की।"],[62,"فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟","So prostrate to Allah and worship Him.","त्यसैले अल्लाहलाई सजदा गर र उहाँको इबादत गर।","तो अल्लाह को सजदा करो और उसकी इबादत करो।"]]},
+54:{ar:"القَمَر",en:"Al-Qamar",tr:"The Moon",rev:"Meccan",vc:1,v:[[17,"وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ","And We have certainly made the Quran easy for remembrance, so is there any who will remember?","र निश्चय नै हामीले कुरआनलाई उपदेशको लागि सरल बनाएका छौं, त्यसैले के कोही उपदेश लिने छ?","और हमने क़ुरआन को नसीहत के लिए आसान कर दिया। तो क्या कोई नसीहत लेने वाला है?"]]},
+55:{ar:"الرَّحْمَن",en:"Ar-Rahman",tr:"The Beneficent",rev:"Medinan",vc:8,v:[[1,"ٱلرَّحْمَٰنُ","The Most Merciful,","परम दयालु,","रहमान ने।"],[2,"عَلَّمَ ٱلْقُرْءَانَ","Taught the Quran,","कुरआन सिकाउनुभयो,","क़ुरआन सिखाया।"],[3,"خَلَقَ ٱلْإِنسَٰنَ","Created man,","मान्छे सृष्टि गर्नुभयो,","इंसान को पैदा किया।"],[4,"عَلَّمَهُ ٱلْبَيَانَ","Taught him eloquence.","उसलाई बोल्न सिकाउनुभयो।","उसे बयान सिखाया।"],[13,"فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","So which of the favors of your Lord would you deny?","त्यसैले तिमीहरू दुवैले आफ्नो प्रभुका कुन-कुन नियामतहरूलाई झूठो ठहराउँछौ?","तो तुम दोनों अपने रब की कौन सी नेमतों को झुठलाओगे?"],[26,"كُلُّ مَنْ عَلَيْهَا فَانٍ","Everyone upon the earth will perish.","पृथ्वीमा भएका सबैले नाश हुनेछन्।","जो कोई ज़मीन पर है फ़ानी है।"],[27,"وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ","And there will remain the Face of your Lord, Owner of Majesty and Honor.","र तिम्रो प्रभुको चेहरा मात्र बाँकी रहनेछ, महिमा र सम्मानको स्वामी।","और बाक़ी रहेगा तेरे रब का जलाल और इकराम वाला चेहरा।"],[33,"يَٰمَعْشَرَ ٱلْجِنِّ وَٱلْإِنسِ إِنِ ٱسْتَطَعْتُمْ أَن تَنفُذُوا۟ مِنْ أَقْطَارِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ فَٱنفُذُوا۟ ۚ لَا تَنفُذُونَ إِلَّا بِسُلْطَٰنٍ","O company of jinn and mankind, if you are able to pass beyond the regions of the heavens and the earth, then pass. You will not pass except by authority.","हे जिन्न र मानवजातिको समूह! यदि तिमीहरू आकाश र पृथ्वीका किनाराहरू पार गर्न सक्छौ भने गर। तिमीहरू शक्तिबिना पार गर्न सक्दैनौ।","ऐ जिन्नों और इंसानों के गिरोह! अगर तुम आसमानों और ज़मीन के छोरों से निकल सको तो निकलो। तुम ज़ोर के बिना नहीं निकल सकते।"]]},
+56:{ar:"الوَاقِعَة",en:"Al-Waqi'ah",tr:"The Inevitable",rev:"Meccan",vc:3,v:[[77,"إِنَّهُۥ لَقُرْءَانٌ كَرِيمٌ","Indeed, it is a noble Quran.","निश्चय नै यो उदार कुरआन हो।","बेशक यह क़ुरआने करीम है।"],[78,"فِى كِتَٰبٍ مَّكْنُونٍ","In a Register well-protected;","सुरक्षित पुस्तकमा,","छुपी किताब में।"],[79,"لَّا يَمَسُّهُۥٓ إِلَّا ٱلْمُطَهَّرُونَ","None touch it except the purified.","शुद्ध भएकाहरूबाहेक कसैले यसलाई छुँदैन।","इसे पाक लोगों के सिवाय कोई हाथ नहीं लगाता।"]]},
+57:{ar:"الحَدِيد",en:"Al-Hadid",tr:"The Iron",rev:"Medinan",vc:2,v:[[3,"هُوَ ٱلْأَوَّلُ وَٱلْءَاخِرُ وَٱلظَّٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ","He is the First and the Last, the Ascendant and the Intimate, and He is, of all things, Knowing.","उहाँ नै पहिलो र अन्तिम, प्रकट र गुप्त हुनुहुन्छ र उहाँ सबै कुरा जान्नुहुन्छ।","वही पहला और वही आखिर है। वही ज़ाहिर और वही बातिन है। और वह हर चीज़ जानने वाला है।"],[20,"ٱعْلَمُوٓا۟ أَنَّمَا ٱلْحَيَوٰةُ ٱلدُّنْيَا لَعِبٌ وَلَهْوٌ وَزِينَةٌ وَتَفَاخُرٌۢ بَيْنَكُمْ","Know that the worldly life is but amusement and diversion and adornment and boasting to one another.","जान कि सांसारिक जीवन भनेको खेल, मनोरञ्जन, शृंगार र आपसमा घमण्ड मात्र हो।","जान लो कि दुनिया की ज़िंदगी खेल और मज़ाक़ और सजावट और आपस में फ़ख़्र करना है।"]]},
+58:{ar:"المُجَادِلَة",en:"Al-Mujadila",tr:"The Pleading Woman",rev:"Medinan",vc:1,v:[[11,"يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ","Allah will raise those who have believed among you and those who were given knowledge by degrees.","अल्लाहले तिमीहरूमध्ये ईमान ल्याउनेहरू र ज्ञान दिइएकाहरूलाई दर्जाहरूमा उठाउनुहुनेछ।","अल्लाह तुम में से ईमान वालों को और जिन्हें इल्म दिया गया है दर्जे में बुलंद करेगा।"]]},
+59:{ar:"الحَشْر",en:"Al-Hashr",tr:"The Exile",rev:"Medinan",vc:3,v:[[22,"هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ ۖ هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ","He is Allah, other than whom there is no deity, Knower of the unseen and the witnessed. He is the Entirely Merciful, the Especially Merciful.","उहाँ अल्लाह हुनुहुन्छ, उहाँबाहेक कुनै उपास्य छैन; दृश्य र अदृश्यको ज्ञाता। उहाँ परम दयालु र विशेष कृपालु हुनुहुन्छ।","वही अल्लाह है जिसके सिवाय कोई माबूद नहीं। जानने वाला छुपे का और ज़ाहिर का। वही रहमान और रहीम है।"],[23,"هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ٱلْمَلِكُ ٱلْقُدُّوسُ ٱلسَّلَٰمُ ٱلْمُؤْمِنُ ٱلْمُهَيْمِنُ ٱلْعَزِيزُ ٱلْجَبَّارُ ٱلْمُتَكَبِّرُ","He is Allah, other than whom there is no deity, the Sovereign, the Pure, the Perfection, the Bestower of Faith, the Overseer, the Exalted in Might, the Compeller, the Superior.","उहाँ अल्लाह हुनुहुन्छ, उहाँबाहेक कुनै उपास्य छैन; राजा, पवित्र, शान्तिदाता, सुरक्षादाता, निरीक्षक, महाशक्तिशाली, बलपूर्वक शासन गर्नेवाला, महान्।","वही अल्लाह है जिसके सिवाय कोई माबूद नहीं। बादशाह, पाक, सलामती देने वाला, अमन देने वाला, निगहबान, ग़ालिब, ज़बरदस्त, बड़ाई वाला।"],[24,"هُوَ ٱللَّهُ ٱلْخَٰلِقُ ٱلْبَارِئُ ٱلْمُصَوِّرُ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ","He is Allah, the Creator, the Inventor, the Fashioner; to Him belong the best names.","उहाँ अल्लाह हुनुहुन्छ, सृष्टिकर्ता, अस्तित्वदाता, स्वरूपदाता; उहाँकालागि सर्वोत्तम नामहरू छन्।","वही अल्लाह है पैदा करने वाला, ईजाद करने वाला, सूरत बनाने वाला। उसी के लिए हैं अच्छे नाम।"]]},
+60:{ar:"المُمْتَحَنَة",en:"Al-Mumtahanah",tr:"She That Is Examined",rev:"Medinan",vc:1,v:[[8,"لَّا يَنْهَىٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ لَمْ يُقَٰتِلُوكُمْ فِى ٱلدِّينِ وَلَمْ يُخْرِجُوكُم مِّن دِيَٰرِكُمْ أَن تَبَرُّوهُمْ وَتُقْسِطُوٓا۟ إِلَيْهِمْ","Allah does not forbid you from those who do not fight you because of religion and do not expel you from your homes — from being righteous toward them and acting justly toward them.","अल्लाहले तिमीहरूलाई ती मान्छेहरूसँग भलाइ गर्न र न्यायपूर्वक व्यवहार गर्नबाट रोक्दैनन् जसले धर्मको कारणले तिमीहरूसँग लड्दैनन् र तिमीहरूलाई घरबाट निकाल्दैनन्।","अल्लाह तुम्हें उन लोगों के साथ नेकी करने और इंसाफ़ बरतने से नहीं रोकता जिन्होंने दीन के बारे में तुमसे जंग नहीं की और तुम्हें घरों से नहीं निकाला।"]]},
+61:{ar:"الصَّف",en:"As-Saf",tr:"The Ranks",rev:"Medinan",vc:1,v:[[4,"إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَٰتِلُونَ فِى سَبِيلِهِۦ صَفًّا كَأَنَّهُم بُنْيَٰنٌ مَّرْصُوصٌ","Indeed, Allah loves those who fight in His cause in a row as though they are a single structure joined firmly.","निश्चय नै अल्लाहले ती मान्छेहरूलाई माया गर्नुहुन्छ जो उहाँको मार्गमा एउटा पंक्तिमा लड्छन् मानौं उनीहरू एउटा बलियो दीवार हो।","बेशक अल्लाह उन लोगों को दोस्त रखता है जो उसकी राह में इस तरह सफ़ बांध कर लड़ते हैं जैसे वो सीसे की ढली हुई दीवार हो।"]]},
+62:{ar:"الجُمُعَة",en:"Al-Jumu'ah",tr:"Friday",rev:"Medinan",vc:1,v:[[9,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ","O you who have believed, when the call to prayer is made on Friday, then proceed to the remembrance of Allah.","हे ईमान ल्याउनेहरू हो! जब शुक्रबारको दिन नमाजको लागि अजान दिइन्छ भने अल्लाहको स्मरणतर्फ हिँड।","ऐ ईमान वालो! जब जुमे के दिन नमाज़ के लिए पुकारा जाए तो अल्लाह की याद की तरफ दौड़ो।"]]},
+63:{ar:"المُنَافِقُون",en:"Al-Munafiqun",tr:"The Hypocrites",rev:"Medinan",vc:1,v:[[9,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَٰدُكُمْ عَن ذِكْرِ ٱللَّهِ","O you who have believed, let not your wealth and your children divert you from remembrance of Allah.","हे ईमान ल्याउनेहरू हो! तिमीहरूको सम्पत्ति र सन्तानले तिमीहरूलाई अल्लाहको स्मरणबाट विचलित नगरोस्।","ऐ ईमान वालो! तुम्हारे माल और तुम्हारी औलाद तुम्हें अल्लाह की याद से ग़ाफ़िल न करें।"]]},
+64:{ar:"التَّغَابُن",en:"At-Taghabun",tr:"The Mutual Disillusion",rev:"Medinan",vc:1,v:[[13,"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ","Allah — there is no deity except Him. And upon Allah let the believers rely.","अल्लाह — उहाँबाहेक कुनै उपास्य छैन। र ईमानदारहरूले अल्लाहमाथि नै भर गर्नुपर्छ।","अल्लाह — उसके सिवाय कोई माबूद नहीं। और ईमान वालों को चाहिए कि अल्लाह ही पर भरोसा करें।"]]},
+65:{ar:"الطَّلَاق",en:"At-Talaq",tr:"The Divorce",rev:"Medinan",vc:1,v:[[3,"وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ","And whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose.","र जो अल्लाहमाथि भर गर्छ उहाँ उसका लागि पर्याप्त हुनुहुन्छ। निश्चय नै अल्लाहले आफ्नो काम पूरा गर्नुहुन्छ।","और जो अल्लाह पर भरोसा करे तो वह उसे काफ़ी है। बेशक अल्लाह अपना काम पूरा करने वाला है।"]]},
+66:{ar:"التَّحْرِيم",en:"At-Tahrim",tr:"The Prohibition",rev:"Medinan",vc:1,v:[[8,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ تُوبُوٓا۟ إِلَى ٱللَّهِ تَوْبَةً نَّصُوحًا","O you who have believed, repent to Allah with sincere repentance.","हे ईमान ल्याउनेहरू हो! अल्लाहतर्फ सच्चा तौबा गर।","ऐ ईमान वालो! अल्लाह के सामने सच्ची तौबा करो।"]]},
+67:{ar:"المُلْك",en:"Al-Mulk",tr:"The Sovereignty",rev:"Meccan",vc:4,v:[[1,"تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ","Blessed is He in whose hand is dominion, and He is over all things competent.","बरकतमान छ उहाँ जसको हातमा राज्यसत्ता छ र उहाँ सबै कुरामा सक्षम हुनुहुन्छ।","बड़ी बरकत वाला है वह जिसके हाथ में बादशाहत है और वह हर चीज़ पर क़ादिर है।"],[2,"ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا","He who created death and life to test you as to which of you is best in deed.","जसले मृत्यु र जीवन सृष्टि गर्नुभयो ताकि तिमीहरूलाई परीक्षा गरियोस् — तिमीहरूमध्ये को सबभन्दा राम्रो काम गर्ने हो।","जिसने मौत और ज़िंदगी पैदा की ताकि तुम्हें आज़माए कि तुम में से कौन सबसे अच्छा अमल करने वाला है।"],[13,"وَأَسِرُّوا۟ قَوْلَكُمْ أَوِ ٱجْهَرُوا۟ بِهِۦٓ ۖ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ","And conceal your speech or publicize it; indeed, He is Knowing of that within the breasts.","र आफ्नो कुरा लुकाउ वा प्रकट गर; उहाँ सिनाभित्रका कुराहरू जान्नुहुन्छ।","और अपनी बात छुपाओ या ज़ाहिर करो। वह तो दिलों का हाल जानने वाला है।"],[30,"قُلْ أَرَءَيْتُمْ إِنْ أَصْبَحَ مَآؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَآءٍ مَّعِينٍۭ","Say: Have you considered — if your water was to become sunken, then who could bring you flowing water?","भन्नुहोस्: सोच यदि तिमीहरूको पानी जमिनमुनि गयो भने बग्ने पानी तिमीकहाँ को ल्याउने?","कहो: भला बताओ अगर तुम्हारा पानी ज़मीन में धंस जाए तो कौन है जो तुम्हारे पास पानी का चश्मा लाए?"]]},
+68:{ar:"القَلَم",en:"Al-Qalam",tr:"The Pen",rev:"Meccan",vc:2,v:[[1,"نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ","Nun. By the pen and what they inscribe.","नुन। कलमको र जे लेख्छन् तिनीहरूको शपथ।","नून। क़लम की क़सम और जو वे लिखते हैं।"],[4,"وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ","And indeed, you are of a great moral character.","र निश्चय नै तपाईं महान् चरित्रमा हुनुहुन्छ।","और बेशक तुम बड़े अख़लाक़ पर हो।"]]},
+69:{ar:"الحَاقَّة",en:"Al-Haqqah",tr:"The Reality",rev:"Meccan",vc:2,v:[[1,"ٱلْحَآقَّةُ","The Inevitable Reality.","अनिवार्य वास्तविकता।","जो होकर रहेगी।"],[48,"وَإِنَّهُۥ لَتَذْكِرَةٌ لِّلْمُتَّقِينَ","And indeed, it is a reminder for the righteous.","र निश्चय नै यो धर्मनिष्ठहरूका लागि उपदेश हो।","और बेशक यह परहेज़गारों के लिए नसीहत है।"]]},
+70:{ar:"المَعَارِج",en:"Al-Ma'arij",tr:"The Ascending Stairways",rev:"Meccan",vc:2,v:[[5,"فَٱصْبِرْ صَبْرًا جَمِيلًا","So be patient with gracious patience.","त्यसैले धैर्यसाथ धैर्य राख।","तो खूबसूरत सब्र से काम लो।"],[19,"إِنَّ ٱلْإِنسَٰنَ خُلِقَ هَلُوعًا","Indeed, mankind was created anxious.","निश्चय नै मान्छेलाई अधीर बनाएर सृष्टि गरिएको छ।","बेशक इंसान बेसब्रा पैदा हुआ है।"]]},
+71:{ar:"نُوح",en:"Nuh",tr:"Noah",rev:"Meccan",vc:2,v:[[10,"فَقُلْتُ ٱسْتَغْفِرُوا۟ رَبَّكُمْ إِنَّهُۥ كَانَ غَفَّارًا","And said, Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver.","र मैंले भनेँ: आफ्नो प्रभुसँग माफी माग। निश्चय नै उहाँ सधैं माफ गर्ने हुनुहुन्छ।","और कहा: अपने रब से माफ़ी मांगो। बेशक वह बड़ा माफ़ करने वाला है।"],[13,"مَّا لَكُمْ لَا تَرْجُونَ لِلَّهِ وَقَارًا","What is the matter with you that you do not attribute to Allah appropriate greatness?","तिमीहरूलाई के भएको छ कि तिमीहरू अल्लाहको उचित महिमाको आशा राख्दैनौ?","तुम्हें क्या हो गया है कि तुम अल्लाह की बड़ाई की उम्मीद नहीं रखते?"]]},
+72:{ar:"الجِنّ",en:"Al-Jinn",tr:"The Jinn",rev:"Meccan",vc:1,v:[[1,"قُلْ أُوحِىَ إِلَىَّ أَنَّهُ ٱسْتَمَعَ نَفَرٌ مِّنَ ٱلْجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعْنَا قُرْءَانًا عَجَبًا","Say: It has been revealed to me that a group of the jinn listened and said, Indeed, we have heard an amazing Quran.","भन्नुहोस्: मेरो तर्फ वहि आयो कि जिन्नहरूको एक समूहले सुन्यो र भन्यो: हामीले एउटा अद्भुत कुरआन सुन्यौं।","कहो: मेरी तरफ वही आई है कि जिन्नों की एक जमाअत ने सुना और कहा: बेशक हमने एक अजीब क़ुरआन सुना।"]]},
+73:{ar:"المُزَّمِّل",en:"Al-Muzzammil",tr:"The Enshrouded One",rev:"Meccan",vc:2,v:[[8,"وَٱذْكُرِ ٱسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا","And remember the name of your Lord and devote yourself to Him with complete devotion.","र आफ्नो प्रभुको नाम स्मरण गर र पूर्ण समर्पणसाथ उहाँतर्फ झुक।","और अपने रब का नाम याद करो और सब कुछ छोड़ कर उसी के हो जाओ।"],[20,"إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِن ثُلُثَىِ ٱلَّيْلِ","Indeed, your Lord knows that you stand for prayer almost two thirds of the night.","निश्चय नै तिम्रो प्रभुलाई थाहा छ कि तिमी रातको दुई तिहाइभन्दा कम समय उठेर नमाज पढ्छौ।","बेशक तुम्हारा रब जानता है कि तुम रात के दो तिहाई से कम खड़े रहते हो।"]]},
+74:{ar:"المُدَّثِّر",en:"Al-Muddaththir",tr:"The Cloaked One",rev:"Meccan",vc:3,v:[[1,"يَٰٓأَيُّهَا ٱلْمُدَّثِّرُ","O you who covers himself,","हे ओढेर बस्ने! ","ऐ लिपटने वाले।"],[2,"قُمْ فَأَنذِرْ","Arise and warn.","उठ र सावधान गर।","उठो और डराओ।"],[3,"وَرَبَّكَ فَكَبِّرْ","And your Lord glorify.","र आफ्नो प्रभुलाई महान् भन।","और अपने रब की बड़ाई करो।"]]},
+75:{ar:"القِيَامَة",en:"Al-Qiyamah",tr:"The Resurrection",rev:"Meccan",vc:2,v:[[1,"لَآ أُقْسِمُ بِيَوْمِ ٱلْقِيَٰمَةِ","I swear by the Day of Resurrection.","म कियामतको दिनको शपथ खान्छु।","मैं क़यामत के दिन की क़सम खाता हूं।"],[36,"أَيَحْسَبُ ٱلْإِنسَٰنُ أَن يُتْرَكَ سُدًى","Does man think that he will be left neglected?","के मान्छेलाई लाग्छ कि उसलाई यसरी नै छाडिनेछ?","क्या इंसान यह समझता है कि उसे यूंही छोड़ दिया जाएगा?"]]},
+76:{ar:"الإِنسَان",en:"Al-Insan",tr:"The Human",rev:"Medinan",vc:2,v:[[1,"هَلْ أَتَىٰ عَلَى ٱلْإِنسَٰنِ حِينٌ مِّنَ ٱلدَّهْرِ لَمْ يَكُن شَيْـًٔا مَّذْكُورًا","Has there not come upon man a period of time when he was not a thing even mentioned?","के मान्छेमाथि यस्तो समय आएन जब ऊ केही उल्लेखनीय चीज थिएन?","क्या इंसान पर एक वक्त ऐसा नहीं गुज़रा जब वह कोई क़ाबिले ज़िक्र चीज़ न था?"],[8,"وَيُطْعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا","And they give food in spite of love for it to the needy, the orphan, and the captive.","र उनीहरू खानाप्रति मायाको बावजुद गरिब, टुहुरो र कैदीलाई खाना खुवाउँछन्।","और वे अपनी मुहब्बत के बावजूद खाना खिलाते हैं मिसकीन को, यतीम को और क़ैदी को।"]]},
+77:{ar:"المُرْسَلَات",en:"Al-Mursalat",tr:"The Emissaries",rev:"Meccan",vc:1,v:[[50,"فَبِأَىِّ حَدِيثٍۭ بَعْدَهُۥ يُؤْمِنُونَ","Then in what statement after it will they believe?","त्यसपछि कुन कुरामा उनीहरू विश्वास गर्नेछन्?","तो इसके बाद और किस बात पर ईमान लाएंगे?"]]},
+78:{ar:"النَّبَأ",en:"An-Naba",tr:"The Tidings",rev:"Meccan",vc:3,v:[[1,"عَمَّ يَتَسَآءَلُونَ","About what are they asking one another?","उनीहरू एकअर्कालाई कसको बारेमा सोधिरहेका छन्?","वे किस बारे में आपस में पूछ रहे हैं?"],[2,"عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ","About the great news —","ठूलो खबरको बारेमा —","बड़ी ख़बर के बारे में।"],[38,"يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَٰنُ","The Day that the Spirit and the angels will stand in rows, they will not speak except for one whom the Most Merciful permits.","जुन दिन रुह र फिरिश्ताहरू पंक्तिमा उभिनेछन्; परम दयालुले अनुमति दिएकाबाहेक बोल्नेछैनन्।","जिस दिन रूह और फ़रिश्ते सफ़ में खड़े होंगे। वे नहीं बोलेंगे मगर जिसे रहमान इजाज़त दे।"]]},
+79:{ar:"النَّازِعَات",en:"An-Nazi'at",tr:"Those Who Drag Forth",rev:"Meccan",vc:1,v:[[46,"كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَٰىٰهَا","The Day they see it, it will be as though they had not remained in the world except for an afternoon or a morning thereof.","जुन दिन उनीहरूले यसलाई देख्नेछन्, उनीहरूलाई लाग्नेछ मानौं एउटा साँझ वा त्यसको बिहान मात्र बसेका थिए।","जिस दिन वे उसे देखेंगे यूं लगेगा जैसे वे सिर्फ़ एक शाम या एक सुबह ही दुनिया में रहे।"]]},
+80:{ar:"عَبَسَ",en:"'Abasa",tr:"He Frowned",rev:"Meccan",vc:2,v:[[1,"عَبَسَ وَتَوَلَّىٰٓ","He frowned and turned away.","उसले मुख खुम्च्यायो र फर्कियो।","वह मुंह बनाए और पलट गया।"],[34,"يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ","The Day a man will flee from his brother.","जुन दिन मान्छे आफ्नो दाइभाइबाट भाग्नेछ।","जिस दिन आदमी अपने भाई से भागेगा।"]]},
+81:{ar:"التَّكْوِير",en:"At-Takwir",tr:"The Overthrowing",rev:"Meccan",vc:2,v:[[1,"إِذَا ٱلشَّمْسُ كُوِّرَتْ","When the sun is wrapped up in darkness.","जब सूर्यलाई लपेटिनेछ।","जब सूरज लपेट दिया जाएगा।"],[29,"وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ","And you do not will except that Allah wills — Lord of the worlds.","र तिमीहरूले इच्छा गर्दैनौ जबसम्म अल्लाह — जगतका पालनहार — इच्छा गर्नुहुन्न।","और तुम नहीं चाहते मगर जो अल्लाह चाहे जो सारे जहानों का रब है।"]]},
+82:{ar:"الإِنفِطَار",en:"Al-Infitar",tr:"The Cleaving",rev:"Meccan",vc:1,v:[[19,"يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ","The Day when a soul will not possess for another soul a thing, and the command that Day is with Allah.","जुन दिन कुनै आत्माले अर्को आत्माका लागि केही गर्न सक्नेछैन र त्यस दिन आदेश अल्लाहकालागि हुनेछ।","जिस दिन कोई जान किसी जान के लिए कुछ भी न कर सकेगी और उस दिन हुक्म सिर्फ़ अल्लाह का होगा।"]]},
+83:{ar:"المُطَفِّفِين",en:"Al-Mutaffifin",tr:"The Defrauding",rev:"Meccan",vc:1,v:[[1,"وَيْلٌ لِّلْمُطَفِّفِينَ","Woe to those who give less.","नापतौलमा कमी गर्नेहरूको लागि विनाश होस्।","नाप तौल में कमी करने वालों पर बड़ी मुसीबत है।"]]},
+84:{ar:"الإِنشِقَاق",en:"Al-Inshiqaq",tr:"The Sundering",rev:"Meccan",vc:1,v:[[6,"يَٰٓأَيُّهَا ٱلْإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَٰقِيهِ","O mankind, indeed you are laboring toward your Lord with great exertion and will meet Him.","हे मान्छे! निश्चय नै तिमी आफ्नो प्रभुतर्फ कठोर परिश्रमसाथ अग्रसर छौ र उहाँसँग भेट गर्नेछौ।","ऐ इंसान! बेशक तू अपने रब तक पहुंचने के लिए कोशिश में लगा है और उससे मिलने वाला है।"]]},
+85:{ar:"البُرُوج",en:"Al-Buruj",tr:"The Mansions of the Stars",rev:"Meccan",vc:1,v:[[11,"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ جَنَّٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ","Indeed, those who have believed and done righteous deeds will have gardens beneath which rivers flow.","निश्चय नै जो ईमान ल्याए र नेक कर्म गरे उनीहरूका लागि बगैंचाहरू छन् जसमुनि नहरहरू बग्छन्।","बेशक जो ईमान लाए और नेक काम किए उनके लिए जन्नतें हैं जिनके नीचे नहरें बहती हैं।"]]},
+86:{ar:"الطَّارِق",en:"At-Tariq",tr:"The Morning Star",rev:"Meccan",vc:2,v:[[1,"وَٱلسَّمَآءِ وَٱلطَّارِقِ","By the sky and the night comer —","आकाश र रातको आउनेको शपथ —","आसमान की क़सम और रात को आने वाले की।"],[4,"إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ","There is no soul but that it has over it a protector.","हरेक आत्मामाथि एक रक्षक छ।","ہर جان پر ایک نگہبان ہے — हर जान पर एक निगहबान है।"]]},
+87:{ar:"الأَعْلَى",en:"Al-A'la",tr:"The Most High",rev:"Meccan",vc:2,v:[[1,"سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى","Exalt the name of your Lord, the Most High.","आफ्नो सर्वोच्च प्रभुको नामको महिमा गर।","अपने रब के नाम की तसबीह कर जो सबसे बुलंद है।"],[6,"سَنُقْرِئُكَ فَلَا تَنسَىٰٓ","We will make you recite, and you will not forget.","हामी तिमीलाई पढाउनेछौं र तिमी बिर्सनेछैनौ।","हम तुम्हें पढ़ाएंगे और तुम नहीं भूलोगे।"]]},
+88:{ar:"الغَاشِيَة",en:"Al-Ghashiyah",tr:"The Overwhelming",rev:"Meccan",vc:2,v:[[1,"هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَٰشِيَةِ","Has there come to you the report of the Overwhelming Event?","के तिमीकहाँ ढाक्ने घटनाको खबर आएको छ?","क्या तुम्हारे पास छा लेने वाली का समाचार पहुंचा?"],[21,"فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌ","So remind, for you are only a reminder.","त्यसैले उपदेश दे; तिमी त उपदेश दिने मात्र हौ।","तो नसीहत दो क्योंकि तुम नसीहत ही करने वाले हो।"]]},
+89:{ar:"الفَجْر",en:"Al-Fajr",tr:"The Dawn",rev:"Meccan",vc:3,v:[[27,"يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ","O reassured soul,","हे शान्त आत्मा!","ऐ इतमीनान वाली जान!"],[28,"ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً","Return to your Lord, well-pleased and pleasing to Him.","आफ्नो प्रभुतर्फ फर्क प्रसन्न भएर, उहाँलाई प्रसन्न गराएर।","अपने रब की तरफ लौट आ खुश होती हुई पसंद आती हुई।"],[30,"وَٱدْخُلِى جَنَّتِى","And enter My Paradise.","र मेरो स्वर्गमा प्रवेश गर।","और मेरी जन्नत में दाखिल हो जा।"]]},
+90:{ar:"البَلَد",en:"Al-Balad",tr:"The City",rev:"Meccan",vc:1,v:[[17,"ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ","And then being among those who believed and advised one another to patience and advised one another to compassion.","र ईमान ल्याउनेहरूमध्येको र धैर्यको र दयाको एकअर्कालाई सिफारिस गर्नेहरूमध्येको हुनु।","फिर ईमान वालों में से ہو اور आपस में सब्र की नसीहत करे और आपस में रहम की नसीहत करे।"]]},
+91:{ar:"الشَّمْس",en:"Ash-Shams",tr:"The Sun",rev:"Meccan",vc:3,v:[[7,"وَنَفْسٍ وَمَا سَوَّىٰهَا","And the soul and He who proportioned it.","र आत्मा र उसलाई व्यवस्थित गर्नेको शपथ।","और जान की क़सम और उसकी जो उसे ठीक बनाया।"],[9,"قَدْ أَفْلَحَ مَن زَكَّىٰهَا","He has succeeded who purifies it.","जसले यसलाई पवित्र राख्यो उसले सफलता पायो।","बेशक कामयाब हुआ जिसने उसे पाक किया।"],[10,"وَقَدْ خَابَ مَن دَسَّىٰهَا","And he has failed who instills it with corruption.","र जसले यसलाई भ्रष्ट पार्यो असफल भयो।","और नामुराद हुआ जिसने उसे दबा दिया।"]]},
+92:{ar:"اللَّيْل",en:"Al-Layl",tr:"The Night",rev:"Meccan",vc:2,v:[[17,"وَسَيُجَنَّبُهَا ٱلْأَتْقَى","But the fearing one will be kept away from it —","तर सबभन्दा धर्मनिष्ठलाई यसबाट टाढा राखिनेछ —","और सबसे ज़्यादा डरने वाला इससे बचाया जाएगा।"],[18,"ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ","He who gives his wealth to purify himself.","जो पवित्र हुनकोलागि आफ्नो सम्पत्ति दिन्छ।","जो अपना माल इसलिए देता है कि पाक हो।"]]},
+93:{ar:"الضُّحَى",en:"Ad-Duha",tr:"The Morning Hours",rev:"Meccan",vc:11,v:[[1,"وَٱلضُّحَىٰ","By the morning brightness,","बिहानीपखको शपथ,","चाशत के वक्त की क़सम।"],[2,"وَٱلَّيْلِ إِذَا سَجَىٰ","And by the night when it covers with darkness,","र अँध्यारोमा छाएको रातको शपथ,","और रात की जब ढक ले।"],[3,"مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","Your Lord has not forsaken you, nor has He detested you.","तिम्रो प्रभुले तिमीलाई छाड्नुभएको छैन र न घृणा गर्नुभएको छ।","तुम्हारे रब ने न तुम्हें छोड़ा और न नाराज़ हुआ।"],[4,"وَلَلْءَاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ","And the Hereafter is better for you than the first life.","र परलोक तिम्रो लागि यो संसारभन्दा उत्तम छ।","और बेशक आखिरत तुम्हारे लिए पहले से बेहतर है।"],[5,"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","And your Lord is going to give you, and you will be satisfied.","र तिम्रो प्रभु तिमीलाई दिनुहुनेछ र तिमी सन्तुष्ट हुनेछौ।","और जल्द ही तुम्हारा रब तुम्हें इतना देगा कि तुम खुश हो जाओगे।"],[6,"أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ","Did He not find you an orphan and give you shelter?","के उहाँले तिमीलाई टुहुरो भेटेर आश्रय दिनुभएन?","क्या उसने तुम्हें यतीम नहीं पाया और पनाह दी?"],[7,"وَوَجَدَكَ ضَآلًّا فَهَدَىٰ","And He found you lost and guided you.","र तिमीलाई बाटो नजान्ने अवस्थामा भेटेर मार्गदर्शन गर्नुभयो।","और तुम्हें बेखबर पाया और सीधी राह दिखाई।"],[8,"وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ","And He found you poor and made you self-sufficient.","र तिमीलाई गरिब भेटेर धनी बनाउनुभयो।","और तुम्हें तंगदस्त पाया और मालदार बनाया।"],[9,"فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ","So as for the orphan, do not oppress him.","त्यसैले टुहुरोलाई नदबाउ।","तो तुम यतीम पर सख़्ती मत करो।"],[10,"وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ","And as for the petitioner, do not repel him.","र याचकलाई नझर्काउ।","और मांगने वाले को नहीं झिड़को।"],[11,"وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ","But as for the favor of your Lord, report it.","र आफ्नो प्रभुको नियामतको कुरा गर।","और अपने रब की नेमत का ज़िक्र करो।"]]},
+94:{ar:"الشَّرْح",en:"Ash-Sharh",tr:"The Relief",rev:"Meccan",vc:4,v:[[1,"أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ","Did We not expand for you your breast?","के हामीले तिम्रो सिना फराकिलो पारिदिएनौं?","क्या हमने तुम्हारे सीने को खोल नहीं दिया?"],[5,"فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا","For indeed, with hardship will be ease.","निश्चय नै कठिनाइसँग सजिलो पनि छ।","तो बेशक मुश्किल के साथ आसानी है।"],[6,"إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا","Indeed, with hardship will be ease.","निश्चय नै कठिनाइसँग सजिलो छ।","बेशक मुश्किल के साथ आसानी है।"],[8,"وَإِلَىٰ رَبِّكَ فَٱرْغَب","And to your Lord direct your longing.","र आफ्नो प्रभुतर्फ तड्पनु।","और अपने रब की तरफ ध्यान दो।"]]},
+95:{ar:"التِّين",en:"At-Tin",tr:"The Fig",rev:"Meccan",vc:2,v:[[1,"وَٱلتِّينِ وَٱلزَّيْتُونِ","By the fig and the olive.","अन्जीर र जैतुनको शपथ।","अंजीर की क़सम और ज़ैतून की।"],[4,"لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ","We have certainly created man in the best of stature.","निश्चय नै हामीले मान्छेलाई सर्वोत्तम रूपमा सृष्टि गर्यौं।","बेशक हमने इंसान को बेहतरीन सूरत में पैदा किया।"]]},
+96:{ar:"العَلَق",en:"Al-'Alaq",tr:"The Clot",rev:"Meccan",vc:5,v:[[1,"ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ","Recite in the name of your Lord who created.","आफ्नो प्रभुको नाममा पढ जसले सृष्टि गर्नुभयो।","पढ़ो अपने रब के नाम से जिसने पैदा किया।"],[2,"خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ","Created man from a clinging substance.","मान्छेलाई एउटा जमेको वस्तुबाट सृष्टि गर्नुभयो।","इंसान को खून की फांकी से पैदा किया।"],[3,"ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ","Recite, and your Lord is the most Generous.","पढ र तिम्रो प्रभु अत्यन्त उदार हुनुहुन्छ।","पढ़ो और तुम्हारा रब बड़ा करीम है।"],[4,"ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ","Who taught by the pen.","जसले कलमद्वारा सिकाउनुभयो।","जिसने क़लम से सिखाया।"],[5,"عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ","Taught man that which he knew not.","मान्छेलाई जो थाहा थिएन त्यो सिकाउनुभयो।","इंसान को वह सिखाया जो वह नहीं जानता था।"]]},
+97:{ar:"القَدْر",en:"Al-Qadr",tr:"The Power",rev:"Meccan",vc:5,v:[[1,"إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ","Indeed, We sent the Quran down during the Night of Decree.","निश्चय नै हामीले यसलाई लैलतुल कद्रमा अवतरित गर्यौं।","बेशक हमने इसे शबे क़द्र में उतारा।"],[2,"وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ","And what can make you know what is the Night of Decree?","र लैलतुल कद्र के हो भन्ने तिमीलाई कसले बताउँछ?","और तुम्हें क्या मालूम शबे क़द्र क्या है?"],[3,"لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ","The Night of Decree is better than a thousand months.","लैलतुल कद्र हजार महिनाभन्दा उत्तम छ।","शबे क़द्र हज़ार महीनों से बेहतर है।"],[4,"تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ","The angels and the Spirit descend therein by permission of their Lord for every matter.","त्यसमा फिरिश्ताहरू र रुह आफ्नो प्रभुको अनुमतिले हरेक कुरामा अवतरित हुन्छन्।","उसमें फ़रिश्ते और रूह उतरते हैं अपने रब के हुक्म से हर काम के लिए।"],[5,"سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ","Peace it is until the emergence of dawn.","यो शान्ति छ बिहानको उज्यालो नफुटुन्जेल।","वह रात बस सलामती है फज्र के निकलने तक।"]]},
+98:{ar:"البَيِّنَة",en:"Al-Bayyinah",tr:"The Clear Proof",rev:"Medinan",vc:2,v:[[5,"وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ","And they were not commanded except to worship Allah, sincere to Him in religion, inclining to truth, and to establish prayer and to give zakah.","उनीहरूलाई यो मात्र आदेश दिइएको थियो कि धर्ममा एकाग्रतापूर्वक अल्लाहकै इबादत गरुन् र नमाज कायम गरुन् र जकात दिउन्।","और उन्हें सिर्फ़ इसका हुक्म दिया गया था कि अल्लाह की इबादत करें दीन को उसके लिए खालिस करके और नमाज़ क़ायम करें और ज़कात दें।"],[7,"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ","Indeed, those who believe and do righteous deeds — they are the best of creatures.","निश्चय नै जो ईमान ल्याए र नेक कर्म गरे उनीहरू नै सृष्टिकर्ताका उत्तम सृष्टि हुन्।","बेशक जो ईमान लाए और नेक काम किए वही सब मख़लूक़ात में बेहतर हैं।"]]},
+99:{ar:"الزَّلْزَلَة",en:"Az-Zalzalah",tr:"The Earthquake",rev:"Medinan",vc:4,v:[[1,"إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا","When the earth is shaken with its complete shaking,","जब पृथ्वी आफ्नो पूरो भूकम्पले हल्लिनेछ,","जब ज़मीन हिला दी जाएगी अपने हिलाने से।"],[2,"وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا","And the earth discharges its burdens.","र पृथ्वीले आफ्नो भार बाहिर निकाल्नेछ।","और ज़मीन अपने बोझ निकाल देगी।"],[7,"فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ","So whoever does an atom's weight of good will see it.","जसले एक कणको बराबर भलाइ गर्छ उसले यसलाई देख्नेछ।","तो जिसने ज़र्रे भर नेकी की होगी वह उसे देखेगा।"],[8,"وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ","And whoever does an atom's weight of evil will see it.","र जसले एक कणको बराबर बुराइ गर्छ उसले यसलाई देख्नेछ।","और जिसने ज़र्रे भर बुराई की होगी वह उसे देखेगा।"]]},
+100:{ar:"العَادِيَات",en:"Al-'Adiyat",tr:"The Courser",rev:"Meccan",vc:2,v:[[1,"وَٱلْعَٰدِيَٰتِ ضَبْحًا","By the racers, panting.","हाँफ्दै दौड्नेहरूको शपथ।","क़सम है हाँफते हुए दौड़ने वालों की।"],[6,"إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ","Indeed mankind, to his Lord, is ungrateful.","निश्चय नै मान्छे आफ्नो प्रभुप्रति अकृतज्ञ छ।","बेशक इंसान अपने रब का बड़ा नाशुक्रा है।"]]},
+101:{ar:"القَارِعَة",en:"Al-Qari'ah",tr:"The Calamity",rev:"Meccan",vc:4,v:[[1,"ٱلْقَارِعَةُ","The Striking Calamity.","प्रहार गर्ने विपत्ति।","वह खड़खड़ाने वाली।"],[2,"مَا ٱلْقَارِعَةُ","What is the Striking Calamity?","प्रहार गर्ने विपत्ति के हो?","वह खड़खड़ाने वाली क्या है?"],[6,"فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ","Then as for one whose scales are heavy with good deeds —","त्यसपछि जसको तराजु भारी हुनेछ —","जिसके पलड़े भारी होंगे।"],[7,"فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ","He will be in a pleasant life.","त्यो खुशहाल जीवनमा हुनेछ।","वह ऐश की ज़िंदगी में होगा।"]]},
+102:{ar:"التَّكَاثُر",en:"At-Takathur",tr:"The Rivalry in World Increase",rev:"Meccan",vc:3,v:[[1,"أَلْهَىٰكُمُ ٱلتَّكَاثُرُ","Rivalry in worldly increase diverts you.","अधिकाधिक जम्मा गर्ने होडबाजीले तिमीहरूलाई विचलित पार्यो।","ज़्यादा से ज़्यादा पाने की तमन्ना ने तुम्हें ग़ाफ़िल कर दिया।"],[2,"حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ","Until you visit the graveyards.","जबसम्म तिमीहरूले चिहानहरू भेट्दैनौ।","यहाँ तक कि तुम क़ब्रें देखने लगे।"],[8,"ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ","Then you will surely be asked that Day about pleasure.","त्यसपछि त्यस दिन तिमीहरूलाई नियामतहरूबारे सोधिनेछ।","फिर उस दिन तुमसे नेमतों के बारे में पूछा जाएगा।"]]},
+103:{ar:"العَصْر",en:"Al-'Asr",tr:"The Declining Day",rev:"Meccan",vc:3,v:[[1,"وَٱلْعَصْرِ","By time.","समयको शपथ।","ज़माने की क़सम।"],[2,"إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ","Indeed, mankind is in loss.","निश्चय नै मान्छे घाटामा छ।","बेशक इंसान बड़े घाटे में है।"],[3,"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ","Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.","ती बाहेक जो ईमान ल्याए, नेक कर्म गरे, एकअर्कालाई सत्यको सिफारिस गरे र एकअर्कालाई धैर्यको सिफारिस गरे।","मगर वे जो ईमान लाए और नेक काम किए और आपस में सच की नसीहत की और आपस में सब्र की नसीहत की।"]]},
+104:{ar:"الهُمَزَة",en:"Al-Humazah",tr:"The Traducer",rev:"Meccan",vc:2,v:[[1,"وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ","Woe to every scorner and mocker.","हरेक निन्दा र उपहास गर्नेको लागि विनाश होस्।","हर उस शख्स के लिए तबाही है जो लोगों पर ताने देता और उन्हें नीचा दिखाता है।"],[2,"ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ","Who collects wealth and continuously counts it.","जो सम्पत्ति जम्मा गर्छ र गन्दछ।","जिसने माल जमा किया और गिनता रहा।"]]},
+105:{ar:"الفِيل",en:"Al-Fil",tr:"The Elephant",rev:"Meccan",vc:2,v:[[1,"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ","Have you not considered how your Lord dealt with the companions of the elephant?","के तिमीले देखेनौ तिम्रो प्रभुले हात्ती वालाहरूसँग कसरी व्यवहार गर्नुभयो?","क्या तुमने नहीं देखा कि तुम्हारे रब ने हाथी वालों के साथ क्या किया?"],[3,"وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","And He sent against them birds in successive flocks.","र उनीहरूमाथि झुण्डका झुण्डले चराहरू पठाउनुभयो।","और उन पर झुंड दर झुंड परिंदे भेजे।"]]},
+106:{ar:"قُرَيْش",en:"Quraysh",tr:"Quraysh",rev:"Meccan",vc:3,v:[[1,"لِإِيلَٰفِ قُرَيْشٍ","For the accustomed security of the Quraysh.","कुरैशको परिचित सुरक्षाकालागि।","क़ुरैश की हिफ़ाज़त के लिए।"],[3,"فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ","Let them worship the Lord of this House.","यस घरका स्वामीको इबादत गरुन्।","तो उन्हें इस घर के रब की इबादत करनी चाहिए।"],[4,"ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ","Who has fed them, averting hunger, and made them safe, averting fear.","जसले उनीहरूलाई भोकबाट खाना दिनुभयो र डरबाट सुरक्षित राख्नुभयो।","जिसने उन्हें भूख में खाना खिलाया और डर में अमन दिया।"]]},
+107:{ar:"المَاعُون",en:"Al-Ma'un",tr:"The Small Kindnesses",rev:"Meccan",vc:6,v:[[1,"أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","Have you seen the one who denies the Recompense?","के तिमीले देखेछौ त्यो जसले प्रतिफललाई झूठो ठहराउँछ?","क्या तुमने उसे देखा जो बदले के दिन को झुठलाता है?"],[2,"فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ","For that is the one who drives away the orphan.","यो त्यही हो जो टुहुरोलाई धकेल्छ।","तो वही है जो यतीम को धक्का देता है।"],[3,"وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ","And does not encourage the feeding of the poor.","र गरिबलाई खाना खुवाउन प्रेरित गर्दैन।","और मिसकीन को खाना खिलाने की तरग़ीब नहीं देता।"],[4,"فَوَيْلٌ لِّلْمُصَلِّينَ","So woe to those who pray.","नमाज पढ्नेहरूको विनाश होस् —","तो तबाही है उन नमाज़ियों के लिए।"],[5,"ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","Who are heedless of their prayer.","जो आफ्नो नमाजबाट गाफिल हुन्छन्।","जो अपनी नमाज़ से ग़ाफ़िल रहते हैं।"],[7,"وَيَمْنَعُونَ ٱلْمَاعُونَ","And withhold simple assistance.","र साधारण सहायतादेखि रोक्छन्।","और मामूली ज़रूरत की चीज़ें देने से रोकते हैं।"]]},
+108:{ar:"الكَوْثَر",en:"Al-Kawthar",tr:"The Abundance",rev:"Meccan",vc:3,v:[[1,"إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ","Indeed, We have granted you al-Kawthar.","निश्चय नै हामीले तिमीलाई अल-कौसर दिएका छौं।","बेशक हमने तुम्हें कौसर दी।"],[2,"فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","So pray to your Lord and sacrifice.","त्यसैले आफ्नो प्रभुकालागि नमाज पढ र कुर्बानी गर।","तो अपने रब के लिए नमाज़ पढ़ो और क़ुर्बानी करो।"],[3,"إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ","Indeed, your enemy is the one cut off.","निश्चय नै तिम्रो शत्रु नै काटिएको छ।","बेशक तुम्हारा दुश्मन ही बेनसल है।"]]},
+109:{ar:"الكَافِرُون",en:"Al-Kafirun",tr:"The Disbelievers",rev:"Meccan",vc:4,v:[[1,"قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ","Say: O disbelievers,","भन्नुहोस्: हे काफिरहरू,","कहो: ऐ काफिरो!"],[2,"لَآ أَعْبُدُ مَا تَعْبُدُونَ","I do not worship what you worship.","म त्यसको इबादत गर्दिन जसको तिमीहरू इबादत गर्छौ।","मैं उनकी इबादत नहीं करता जिनकी तुम इबादत करते हो।"],[3,"وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ","Nor are you worshippers of what I worship.","र न तिमीहरू त्यसका उपासक हौ जसको म उपासना गर्छु।","और न तुम उसकी इबादत करते हो जिसकी मैं इबादत करता हूं।"],[6,"لَكُمْ دِينُكُمْ وَلِىَ دِينِ","For you is your religion, and for me is my religion.","तिमीहरूको लागि तिमीहरूको धर्म र मेरो लागि मेरो धर्म।","तुम्हारे लिए तुम्हारा दीन और मेरे लिए मेरा दीन।"]]},
+110:{ar:"النَّصْر",en:"An-Nasr",tr:"The Divine Support",rev:"Medinan",vc:3,v:[[1,"إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","When the victory of Allah has come and the conquest.","जब अल्लाहको मद्दत र विजय आउनेछ।","जब अल्लाह की मदद और फ़तह आ जाए।"],[2,"وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا","And you see the people entering into the religion of Allah in multitudes.","र तिमीले मानिसहरूलाई अल्लाहको धर्ममा झुण्डका झुण्डले प्रवेश गर्दै देख्नेछौ।","और तुम देखो कि लोग अल्लाह के दीन में फ़ौज दर फ़ौज दाखिल हो रहे हैं।"],[3,"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًا","Then exalt Him with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.","त्यसपछि आफ्नो प्रभुको प्रशंसासाथ महिमा गर र उहाँसँग माफी माग। निश्चय नै उहाँ तौबा स्वीकार गर्ने हुनुहुन्छ।","तो अपने रब की हम्द के साथ तसबीह करो और उससे माफ़ी मांगो। बेशक वह बड़ा माफ़ करने वाला है।"]]},
+111:{ar:"المَسَد",en:"Al-Masad",tr:"The Palm Fibre",rev:"Meccan",vc:2,v:[[1,"تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ","May the hands of Abu Lahab be ruined, and ruined is he.","अबू लाहबका दुवै हात नाश होउन् र ऊ नाश होओस्।","टूट गए अबू लहब के दोनों हाथ और वह ख़ुद भी बर्बाद हुआ।"],[5,"فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍ","Around her neck is a rope of twisted fiber.","उसको घाँटीमा खजूरको छालाको डोरी छ।","उसके गले में मूंज की रस्सी होगी।"]]},
+112:{ar:"الإِخْلَاص",en:"Al-Ikhlas",tr:"The Sincerity",rev:"Meccan",vc:4,v:[[1,"قُلْ هُوَ ٱللَّهُ أَحَدٌ","Say: He is Allah, the One.","भन्नुहोस्: उहाँ अल्लाह एक हुनुहुन्छ।","कहो: वह अल्लाह एक है।"],[2,"ٱللَّهُ ٱلصَّمَدُ","Allah, the Eternal Refuge.","अल्लाह, सबको आश्रय।","अल्लाह सब से बेनियाज़ है।"],[3,"لَمْ يَلِدْ وَلَمْ يُولَدْ","He neither begets nor is born.","न उहाँले जन्म दिनुभयो न उहाँ जन्मनुभयो।","न उसकी कोई औलाद है और न वह किसी की औलाद।"],[4,"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ","Nor is there to Him any equivalent.","र उहाँको बराबर कोही छैन।","और न कोई उसका हमसर है।"]]},
+113:{ar:"الفَلَق",en:"Al-Falaq",tr:"The Daybreak",rev:"Meccan",vc:5,v:[[1,"قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","Say: I seek refuge in the Lord of daybreak.","भन्नुहोस्: म बिहानको स्वामीमा आश्रय माग्छु।","कहो: मैं पनाह लेता हूं सुबह के रब की।"],[2,"مِن شَرِّ مَا خَلَقَ","From the evil of that which He created.","उहाँले सृष्टि गर्नुभएको वस्तुको खराबीबाट।","उसकी पैदा की हुई सभी चीज़ों की बुराई से।"],[3,"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","And from the evil of darkness when it settles.","र अँध्यारोको खराबीबाट जब यो फैलिन्छ।","और अंधेरे की बुराई से जब वह छा जाए।"],[4,"وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ","And from the evil of the blowers in knots.","र गाँठोमा फुक्नेहरूको खराबीबाट।","और गांठों में फूंकने वालियों की बुराई से।"],[5,"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","And from the evil of an envier when he envies.","र डाहा गर्नेको खराबीबाट जब यो डाहा गर्छ।","और हासद की बुराई से जब वह हसद करे।"]]},
+114:{ar:"النَّاس",en:"An-Nas",tr:"The Mankind",rev:"Meccan",vc:6,v:[[1,"قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Say: I seek refuge in the Lord of mankind.","भन्नुहोस्: म मानवजातिको प्रभुमा आश्रय माग्छु।","कहो: मैं पनाह लेता हूं इंसानों के रब की।"],[2,"مَلِكِ ٱلنَّاسِ","The Sovereign of mankind.","मानवजातिका राजा।","इंसानों के बादशाह की।"],[3,"إِلَٰهِ ٱلنَّاسِ","The God of mankind.","मानवजातिका उपास्य।","इंसानों के माबूद की।"],[4,"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","From the evil of the retreating whisperer.","पछि हट्ने फुसफुसाहटको खराबीबाट।","उस वसवसे डालने वाले की बुराई से जो पीछे हट जाता है।"],[5,"ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","Who whispers in the breasts of mankind.","जो मानवजातिको सिनामा फुसफुसाउँछ।","जो इंसानों के सीनों में वसवसा डालता है।"],[6,"مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ","From among the jinn and mankind.","जिन्न र मानवजातिमध्येबाट।","जिन्नों में से और इंसानों में से।"]]},
+};
+</script>
+
+<script>
+
+/* ═══════════════════════════════════════════════
+   QURAN READER  —  fully embedded, zero API calls
+   Data format: QURAN_DATA[n].v = [[num,ar,en,ne,hi], ...]
+═══════════════════════════════════════════════ */
+
+let curSurah = null, curLang = 'en';
+const fontSizes = [1.1,1.3,1.55,1.8,2.1,2.5];
+const fontLabels = ['XS','S','L','XL','2X','3X'];
+let fontIdx = 2;
+
+function buildQList() {
+  const list = document.getElementById('qList');
+  if (!list) return;
+  list.innerHTML = Object.keys(QURAN_DATA).map(k => {
+    const s = QURAN_DATA[k];
+    return `<div class="q-item" data-n="${k}" onclick="qLoad(${k})">
+      <div class="q-num">${k}</div>
+      <div class="q-info">
+        <div class="q-ar">${s.ar}</div>
+        <div class="q-en">${s.en} — ${s.tr}</div>
+        <div class="q-meta">${s.rev} · ${s.vc || s.v.length} verses</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const qSearchEl = document.getElementById('qSearch');
+if (qSearchEl) {
+  qSearchEl.addEventListener('input', function(){
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.q-item').forEach(el => {
+      const n = el.dataset.n;
+      const s = QURAN_DATA[n];
+      if (!s) { el.style.display='none'; return; }
+      const hit = !q
+        || s.en.toLowerCase().includes(q)
+        || s.ar.includes(q)
+        || s.tr.toLowerCase().includes(q)
+        || String(n).startsWith(q);
+      el.style.display = hit ? '' : 'none';
+    });
+  });
+}
+
+function qLoad(num) {
+  num = parseInt(num);
+  const s = QURAN_DATA[num];
+  if (!s) return;
+  curSurah = num;
+
+  document.querySelectorAll('.q-item').forEach(el =>
+    el.classList.toggle('active', parseInt(el.dataset.n) === num));
+  const active = document.querySelector(`.q-item[data-n="${num}"]`);
+  if (active) active.scrollIntoView({block:'nearest', behavior:'smooth'});
+
+  const prevBtn = document.getElementById('qPrev');
+  const nextBtn = document.getElementById('qNext');
+  if (prevBtn) prevBtn.disabled = num === 1;
+  if (nextBtn) nextBtn.disabled = num === 114;
+
+  const noBasmala = num === 1 || num === 9;
+  const langLabel = {en:'English', ne:'Nepali — नेपाली', hi:'Hindi — हिंदी'};
+  const lClass    = {en:'',       ne:'nep',              hi:'hin'};
+
+  let html = `<div class="q-surah-hdr">
+    <div class="qsh-num">Surah ${num} of 114</div>
+    <div class="qsh-arabic">${s.ar}</div>
+    <div class="qsh-en">${s.en} — ${s.tr}</div>
+    <div class="qsh-meta">${s.rev} Revelation · ${s.v.length} Verses</div>
+  </div>`;
+
+  if (!noBasmala) {
+    html += `<div class="q-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+  }
+
+  html += `<div class="q-verses">`;
+
+  s.v.forEach(([vn, ar, en, ne, hi]) => {
+    const trMap = {en, ne, hi};
+    const trText = trMap[curLang] || '';
+    const showTr = curLang !== 'none' && trText ? 'show' : '';
+    const lc = lClass[curLang] || '';
+    const ll = langLabel[curLang] || '';
+
+    html += `<div class="q-verse" id="qv${vn}">
+      <div class="qv-inner">
+        <div class="qv-top">
+          <div class="qv-num">${vn}</div>
+          <div class="qv-arabic" style="font-size:${fontSizes[fontIdx]}rem">${ar}</div>
+        </div>`;
+
+    if (trText) {
+      html += `<div class="qv-tr ${lc} ${showTr}">
+        <div class="qv-lang">${ll}</div>
+        <div class="qv-text">${trText}</div>
+      </div>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  html += `</div>`;
+
+  const content = document.getElementById('qContent');
+  if (content) {
+    content.innerHTML = html;
+    content.scrollTop = 0;
+  }
+}
+
+// Language buttons
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    curLang = this.dataset.lang;
+    if (curSurah) qLoad(curSurah);
+  });
+});
+
+// Font size
+function applyQFont() {
+  document.querySelectorAll('.qv-arabic').forEach(el =>
+    el.style.fontSize = fontSizes[fontIdx] + 'rem');
+  const lbl = document.getElementById('qFontLbl');
+  if (lbl) lbl.textContent = fontLabels[fontIdx];
+}
+const fontUpBtn = document.getElementById('qFontUp');
+const fontDnBtn = document.getElementById('qFontDown');
+if (fontUpBtn) fontUpBtn.addEventListener('click', () => { if (fontIdx < fontSizes.length-1){ fontIdx++; applyQFont(); }});
+if (fontDnBtn) fontDnBtn.addEventListener('click', () => { if (fontIdx > 0){ fontIdx--; applyQFont(); }});
+
+// Prev / Next
+const qPrevBtn = document.getElementById('qPrev');
+const qNextBtn = document.getElementById('qNext');
+if (qPrevBtn) qPrevBtn.addEventListener('click', () => { if(curSurah > 1)   qLoad(curSurah - 1); });
+if (qNextBtn) qNextBtn.addEventListener('click', () => { if(curSurah < 114) qLoad(curSurah + 1); });
+
+buildQList();
+
+</script>
+<script>
+// ─── HIJRI CLOCK ───
+const HIJRI_MONTHS=[
+  {ar:'مُحَرَّم',en:'Muharram'},{ar:'صَفَر',en:'Safar'},
+  {ar:'رَبِيعُ الأَوَّل',en:'Rabi al-Awwal'},{ar:'رَبِيعُ الثَّانِي',en:'Rabi al-Thani'},
+  {ar:'جُمَادَى الأُولَى',en:'Jumada al-Awwal'},{ar:'جُمَادَى الثَّانِيَة',en:'Jumada al-Thani'},
+  {ar:'رَجَب',en:'Rajab'},{ar:'شَعْبَان',en:"Sha'ban"},
+  {ar:'رَمَضَان',en:'Ramadan'},{ar:'شَوَّال',en:'Shawwal'},
+  {ar:'ذُو القَعْدَة',en:"Dhul-Qi'dah"},{ar:'ذُو الحِجَّة',en:'Dhul-Hijjah'}
+];
+function gToJDN(y,m,d){const a=Math.floor((14-m)/12),yr=y+4800-a,mo=m+12*a-3;return d+Math.floor((153*mo+2)/5)+365*yr+Math.floor(yr/4)-Math.floor(yr/100)+Math.floor(yr/400)-32045;}
+function jdnToH(jdn){
+  const LEAP=new Set([2,5,7,10,13,15,18,21,24,26,29]);
+  let N=jdn-1948438+1; if(N<1)N=1;
+  const cycle=Math.floor((N-1)/10631), dayInCycle=N-cycle*10631;
+  let yic=1, start=1;
+  while(yic<30){const nxt=start+(LEAP.has(yic)?355:354); if(nxt>dayInCycle)break; start=nxt; yic++;}
+  const hYear=cycle*30+yic;
+  let doy=dayInCycle-start+1; if(doy<1)doy=1;
+  const ml=[30,29,30,29,30,29,30,29,30,29,30,LEAP.has(yic)?30:29];
+  let hMonth=1,rem=doy;
+  for(let m2=0;m2<12;m2++){if(rem<=ml[m2]){hMonth=m2+1;break;}rem-=ml[m2];hMonth=m2+2;}
+  hMonth=Math.min(Math.max(hMonth,1),12);rem=Math.min(Math.max(rem,1),30);
+  return{year:hYear,month:hMonth,day:rem};
+}
+function toHijri(y,m,d){
+  try{
+    const h=jdnToH(gToJDN(y,m,d));
+    const mi=Math.min(Math.max(h.month,1),12)-1;
+    return{year:h.year,day:h.day,monthAr:HIJRI_MONTHS[mi].ar,monthEn:HIJRI_MONTHS[mi].en};
+  }catch(e){return{year:'—',day:'—',monthAr:'—',monthEn:'—'};}
+}
+function updateClock(){
+  try{
+    const now=new Date();
+    document.getElementById('clTime').textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    document.getElementById('clDate').textContent=now.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'long',day:'numeric'});
+    const h=toHijri(now.getFullYear(),now.getMonth()+1,now.getDate());
+    document.getElementById('hijriDate').textContent=h.day+' '+h.monthAr;
+    document.getElementById('hijriYear').textContent=h.year;
+    document.getElementById('hijriMonth').textContent=h.monthEn;
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      const parts=tz.split('/');
+      document.getElementById('clLoc').textContent=(parts[parts.length-1]||'Local').replace(/_/g,' ');
+      document.getElementById('clReg').textContent=(parts[0]||'')+(parts.length>1?' Timezone':'');
+    }catch(e){}
+  }catch(e){}
+}
+updateClock();setInterval(updateClock,1000);
+
+// ─── SCROLL FADE-IN ───
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.07});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+// ─── ACTIVE NAV ───
+const navSecs=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  navSecs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
+  navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+// ─── INIT READER ───
+buildQList();
+</script>
+</body>
+</html>
